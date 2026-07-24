@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Jeshwar D Portfolio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="../css/admin.css" />
+  <!-- Chart.js CDN (lightweight) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- SheetJS for Excel export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <!-- Env config -->
+  <script src="../js/env.js"></script>
+</head>
+<body>
+
+<!-- ── AUTH PAGE ── -->
+<div id="authPage" class="auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1><span>&lt;</span>JD<span>/&gt;</span> Admin</h1>
+      <p>Portfolio Analytics Dashboard</p>
+    </div>
+    <form class="auth-form" id="authForm" novalidate>
+      <div class="auth-input-wrap">
+        <label class="auth-label" for="adminEmail">Email</label>
+        <input type="email" id="adminEmail" class="auth-input" placeholder="admin@example.com" required autocomplete="email" />
+      </div>
+      <div class="auth-input-wrap">
+        <label class="auth-label" for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" class="auth-input" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="auth-btn" id="authSubmitBtn">Sign In</button>
+      <div class="auth-error" id="authError"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div id="dashboardApp" class="dash-layout" style="display:none">
+
+  <!-- Sidebar -->
+  <aside class="dash-sidebar" id="dashSidebar" role="navigation" aria-label="Dashboard navigation">
+    <div class="dash-sidebar__logo"><span>&lt;</span>JD<span>/&gt;</span> Admin</div>
+
+    <div class="dash-sidebar__label">Analytics</div>
+    <nav class="dash-sidebar__nav">
+      <div class="dash-nav-item active" data-view="overview" role="button" tabindex="0" aria-label="Overview">
+        <span class="dash-nav-item__icon" aria-hidden="true">📊</span> Overview
+      </div>
+      <div class="dash-nav-item" data-view="visitors" role="button" tabindex="0" aria-label="Visitors">
+        <span class="dash-nav-item__icon" aria-hidden="true">👁</span> Visitors
+      </div>
+      <div class="dash-nav-item" data-view="pageviews" role="button" tabindex="0" aria-label="Page Views">
+        <span class="dash-nav-item__icon" aria-hidden="true">📄</span> Page Views
+      </div>
+      <div class="dash-nav-item" data-view="geography" role="button" tabindex="0" aria-label="Geography">
+        <span class="dash-nav-item__icon" aria-hidden="true">🌍</span> Geography
+      </div>
+      <div class="dash-nav-item" data-view="devices" role="button" tabindex="0" aria-label="Devices">
+        <span class="dash-nav-item__icon" aria-hidden="true">📱</span> Devices
+      </div>
+    </nav>
+
+    <div class="dash-sidebar__label">Content</div>
+    <nav class="dash-sidebar__nav">
+      <div class="dash-nav-item" data-view="messages" role="button" tabindex="0" aria-label="Messages">
+        <span class="dash-nav-item__icon" aria-hidden="true">💬</span> Messages
+      </div>
+      <div class="dash-nav-item" data-view="downloads" role="button" tabindex="0" aria-label="Downloads">
+        <span class="dash-nav-item__icon" aria-hidden="true">⬇</span> Downloads
+      </div>
+    </nav>
+
+    <div class="dash-sidebar__label">Export</div>
+    <nav class="dash-sidebar__nav">
+      <div class="dash-nav-item" data-view="export" role="button" tabindex="0" aria-label="Export">
+        <span class="dash-nav-item__icon" aria-hidden="true">📤</span> Export Data
+      </div>
+    </nav>
+
+    <div class="dash-sidebar__footer">
+      <button class="dash-signout" id="signOutBtn" aria-label="Sign out">
+        <span aria-hidden="true">↩</span> Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div class="dash-main">
+    <!-- Topbar -->
+    <header class="dash-topbar">
+      <h1 class="dash-topbar__title" id="viewTitle">Overview</h1>
+      <div class="dash-topbar__right">
+        <div style="font-size:0.75rem;color:var(--text-3);font-family:var(--mono)" id="lastUpdated"></div>
+        <div class="dash-topbar__user">
+          <div class="dash-topbar__avatar" aria-hidden="true">JD</div>
+          <span id="adminUserEmail" style="display:none"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="dash-content">
+
+      <!-- ── OVERVIEW VIEW ── -->
+      <div class="dash-view active" id="view-overview">
+        <!-- KPI Grid -->
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Total Visitors</span>
+              <div class="kpi-card__icon kpi-icon-blue" aria-hidden="true">👁</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-total">—</div>
+            <div class="kpi-card__delta" id="kpi-total-delta"></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Today</span>
+              <div class="kpi-card__icon kpi-icon-green" aria-hidden="true">📅</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-today">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">This Week</span>
+              <div class="kpi-card__icon kpi-icon-purple" aria-hidden="true">📆</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-week">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Unique Visitors</span>
+              <div class="kpi-card__icon kpi-icon-blue" aria-hidden="true">🆔</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-unique">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Returning</span>
+              <div class="kpi-card__icon kpi-icon-orange" aria-hidden="true">🔄</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-returning">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Resume Downloads</span>
+              <div class="kpi-card__icon kpi-icon-green" aria-hidden="true">📄</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-downloads">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Messages</span>
+              <div class="kpi-card__icon kpi-icon-purple" aria-hidden="true">💬</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-messages">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Countries</span>
+              <div class="kpi-card__icon kpi-icon-blue" aria-hidden="true">🌍</div>
+            </div>
+            <div class="kpi-card__value" id="kpi-countries">—</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-grid">
+          <!-- Line chart: Visitors over time -->
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <div>
+                <div class="chart-card__title">Visitors Over Time</div>
+                <div class="chart-card__sub">Daily unique visitors — last 30 days</div>
+              </div>
+              <div style="display:flex;gap:0.5rem">
+                <button class="export-btn" id="exportVisitorsBtn" aria-label="Export visitors to Excel">📤 Export</button>
+              </div>
+            </div>
+            <div class="chart-wrap" style="height:260px">
+              <canvas id="visitorsLineChart" aria-label="Visitors line chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Pie chart: Device types -->
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <div>
+                <div class="chart-card__title">Device Types</div>
+                <div class="chart-card__sub">Desktop / Mobile / Tablet</div>
+              </div>
+            </div>
+            <div class="chart-wrap" style="height:260px">
+              <canvas id="devicePieChart" aria-label="Device types pie chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <!-- Bar chart: Browser breakdown -->
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <div>
+                <div class="chart-card__title">Browser Breakdown</div>
+                <div class="chart-card__sub">Top browsers used by visitors</div>
+              </div>
+            </div>
+            <div class="chart-wrap" style="height:240px">
+              <canvas id="browserBarChart" aria-label="Browser bar chart"></canvas>
+            </div>
+          </div>
+
+          <!-- Pie chart: Traffic sources -->
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <div>
+                <div class="chart-card__title">Traffic Sources</div>
+                <div class="chart-card__sub">Where visitors come from</div>
+              </div>
+            </div>
+            <div class="chart-wrap" style="height:240px">
+              <canvas id="trafficPieChart" aria-label="Traffic sources pie chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── VISITORS VIEW ── -->
+      <div class="dash-view" id="view-visitors">
+        <div class="table-card">
+          <div class="table-card__header">
+            <span class="table-card__title">All Visitors</span>
+            <div class="table-card__actions">
+              <button class="export-btn" id="exportAllVisitors" aria-label="Export all visitors">📤 Export Excel</button>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <input type="text" class="filter-input" id="visitorSearch" placeholder="Search visitor ID, country, browser..." aria-label="Search visitors" />
+            <select class="filter-select" id="deviceFilter" aria-label="Filter by device">
+              <option value="">All Devices</option>
+              <option value="desktop">Desktop</option>
+              <option value="mobile">Mobile</option>
+              <option value="tablet">Tablet</option>
+            </select>
+            <select class="filter-select" id="visitorTypeFilter" aria-label="Filter by visitor type">
+              <option value="">All Types</option>
+              <option value="new">New</option>
+              <option value="returning">Returning</option>
+            </select>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dash-table" aria-label="Visitors table">
+              <thead>
+                <tr>
+                  <th scope="col">Visitor ID</th>
+                  <th scope="col">Date & Time</th>
+                  <th scope="col">Country</th>
+                  <th scope="col">Browser</th>
+                  <th scope="col">OS</th>
+                  <th scope="col">Device</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Source</th>
+                </tr>
+              </thead>
+              <tbody id="visitorsTableBody">
+                <tr><td colspan="9" class="dash-table__empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination" id="visitorsPagination" aria-label="Visitors pagination"></div>
+        </div>
+      </div>
+
+      <!-- ── PAGE VIEWS VIEW ── -->
+      <div class="dash-view" id="view-pageviews">
+        <div class="table-card">
+          <div class="table-card__header">
+            <span class="table-card__title">Page Views</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dash-table" aria-label="Page views table">
+              <thead>
+                <tr>
+                  <th scope="col">Page</th>
+                  <th scope="col">Views</th>
+                  <th scope="col">Unique Visitors</th>
+                  <th scope="col">Avg Scroll</th>
+                </tr>
+              </thead>
+              <tbody id="pageviewsTableBody">
+                <tr><td colspan="4" class="dash-table__empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GEOGRAPHY VIEW ── -->
+      <div class="dash-view" id="view-geography">
+        <div class="table-card">
+          <div class="table-card__header">
+            <span class="table-card__title">Visitors by Country</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dash-table" aria-label="Geography table">
+              <thead>
+                <tr>
+                  <th scope="col">Country</th>
+                  <th scope="col">Visitors</th>
+                  <th scope="col">% of Total</th>
+                  <th scope="col">Avg Duration</th>
+                </tr>
+              </thead>
+              <tbody id="geoTableBody">
+                <tr><td colspan="4" class="dash-table__empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── DEVICES VIEW ── -->
+      <div class="dash-view" id="view-devices">
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <div class="chart-card__title">Device Breakdown</div>
+            </div>
+            <div class="chart-wrap" style="height:300px">
+              <canvas id="deviceDetailChart" aria-label="Device detail chart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card__header">
+              <div class="chart-card__title">OS Distribution</div>
+            </div>
+            <div class="chart-wrap" style="height:300px">
+              <canvas id="osChart" aria-label="OS distribution chart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MESSAGES VIEW ── -->
+      <div class="dash-view" id="view-messages">
+        <div class="table-card" style="border:none;background:transparent;box-shadow:none">
+          <div class="table-card__header" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:0.75rem">
+            <span class="table-card__title">Contact Messages</span>
+            <div class="table-card__actions">
+              <input type="text" class="filter-input" id="msgSearch" placeholder="Search name, email, subject..." aria-label="Search messages" style="width:250px" />
+            </div>
+          </div>
+          <div id="messagesList"></div>
+          <div class="pagination" id="messagesPagination" aria-label="Messages pagination"></div>
+        </div>
+      </div>
+
+      <!-- ── DOWNLOADS VIEW ── -->
+      <div class="dash-view" id="view-downloads">
+        <div class="kpi-grid" style="margin-bottom:1.5rem">
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Total Downloads</span>
+              <div class="kpi-card__icon kpi-icon-green" aria-hidden="true">📄</div>
+            </div>
+            <div class="kpi-card__value" id="dl-total">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">Today</span>
+              <div class="kpi-card__icon kpi-icon-blue" aria-hidden="true">📅</div>
+            </div>
+            <div class="kpi-card__value" id="dl-today">—</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__header">
+              <span class="kpi-card__label">This Week</span>
+              <div class="kpi-card__icon kpi-icon-purple" aria-hidden="true">📆</div>
+            </div>
+            <div class="kpi-card__value" id="dl-week">—</div>
+          </div>
+        </div>
+        <div class="table-card">
+          <div class="table-card__header">
+            <span class="table-card__title">Download History</span>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="dash-table" aria-label="Downloads table">
+              <thead>
+                <tr>
+                  <th scope="col">Date & Time</th>
+                  <th scope="col">Visitor ID</th>
+                  <th scope="col">Country</th>
+                  <th scope="col">Browser</th>
+                  <th scope="col">Device</th>
+                  <th scope="col">Source</th>
+                  <th scope="col">Type</th>
+                </tr>
+              </thead>
+              <tbody id="downloadsTableBody">
+                <tr><td colspan="7" class="dash-table__empty">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EXPORT VIEW ── -->
+      <div class="dash-view" id="view-export">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem">
+
+          <div class="chart-card" style="display:flex;flex-direction:column;gap:1rem">
+            <div class="chart-card__title">Visitors Report</div>
+            <p style="font-size:0.85rem;color:var(--text-2)">Export all visitor data including country, device, browser, session duration, and traffic source.</p>
+            <button class="export-btn" id="dlVisitors" style="width:fit-content" aria-label="Download visitors Excel">📤 Download Visitors.xlsx</button>
+          </div>
+
+          <div class="chart-card" style="display:flex;flex-direction:column;gap:1rem">
+            <div class="chart-card__title">Messages Report</div>
+            <p style="font-size:0.85rem;color:var(--text-2)">Export all contact form submissions with sender details, message content, and metadata.</p>
+            <button class="export-btn" id="dlMessages" style="width:fit-content" aria-label="Download messages Excel">📤 Download Messages.xlsx</button>
+          </div>
+
+          <div class="chart-card" style="display:flex;flex-direction:column;gap:1rem">
+            <div class="chart-card__title">Downloads Report</div>
+            <p style="font-size:0.85rem;color:var(--text-2)">Export resume download analytics with visitor info and traffic sources.</p>
+            <button class="export-btn" id="dlDownloads" style="width:fit-content" aria-label="Download downloads Excel">📤 Download Downloads.xlsx</button>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /.dash-content -->
+  </div><!-- /.dash-main -->
+</div><!-- /#dashboardApp -->
+
+<script src="../js/admin.js" defer></script>
+</body>
+</html>

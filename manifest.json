@@ -1,0 +1,16 @@
+{
+  "name":             "Jeshwar D — Portfolio",
+  "short_name":       "JD Portfolio",
+  "description":      "Java Full Stack Developer — Spring Boot, Angular, REST APIs",
+  "start_url":        "/",
+  "display":          "standalone",
+  "background_color": "#050d1a",
+  "theme_color":      "#0ea5e9",
+  "lang":             "en",
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "categories":  ["portfolio", "developer", "technology"],
+  "orientation": "any"
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /js/env.js
+
+Sitemap: https://jeshward.dev/sitemap.xml

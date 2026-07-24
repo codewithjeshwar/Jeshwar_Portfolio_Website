@@ -1,0 +1,24 @@
+# .gitignore — Jeshwar D Portfolio
+
+# Environment secrets
+.env
+.env.local
+.env.production
+js/env.js
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Supabase CLI
+.branches/
+.temp/
+
+# Build outputs (if any)
+dist/
+build/
