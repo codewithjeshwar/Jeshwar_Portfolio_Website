@@ -9,10 +9,10 @@
 const CONFIG = {
   typingPhrases: [
     'Java Backend Developer',
-    'Spring Boot Architect',
+    'Spring Boot Developer',
     'Angular Developer',
     'REST API Developer',
-    'Full Stack Engineer',
+    'Full Stack Developer',
     'Microservices Expert',
     'Problem Solver',
   ],

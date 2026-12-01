@@ -101,8 +101,8 @@ python -m http.server 3000
 ### Step 1: Fill in `js/env.js`
 
 ```javascript
-window.SUPABASE_URL      = 'https://YOUR_PROJECT_REF.supabase.co';
-window.SUPABASE_ANON_KEY = 'your-anon-key-here';
+window.SUPABASE_URL      = '';
+window.SUPABASE_ANON_KEY = '';
 ```
 
 ### Step 2: Update personal details in `index.html`

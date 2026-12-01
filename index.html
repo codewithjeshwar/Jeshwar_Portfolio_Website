@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,8 +8,10 @@
 
   <!-- ── Primary SEO ── -->
   <title>Jeshwar D — Java Full Stack Developer | Spring Boot & Angular Expert</title>
-  <meta name="description" content="Jeshwar D is an experienced Java Full Stack Developer specializing in Spring Boot, Angular, REST APIs, and Microservices. 2+ years building enterprise-grade applications." />
-  <meta name="keywords" content="Jeshwar D, Java Developer, Spring Boot Developer, Angular Developer, Full Stack Engineer, REST API, Microservices, India" />
+  <meta name="description"
+    content="Jeshwar D is an experienced Java Full Stack Developer specializing in Spring Boot, Angular, REST APIs, and Microservices. 2+ years building enterprise-grade applications." />
+  <meta name="keywords"
+    content="Jeshwar D, Java Developer, Spring Boot Developer, Angular Developer, Full Stack Developer, REST API, Microservices, India" />
   <meta name="author" content="Jeshwar D" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://jeshward.dev/" />
@@ -17,14 +20,16 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://jeshward.dev/" />
   <meta property="og:title" content="Jeshwar D — Java Full Stack Developer" />
-  <meta property="og:description" content="Java Full Stack Developer with 2+ years experience building enterprise applications using Spring Boot, Angular & REST APIs." />
+  <meta property="og:description"
+    content="Java Full Stack Developer with 2+ years experience building enterprise applications using Spring Boot, Angular & REST APIs." />
   <meta property="og:image" content="/assets/images/og-image.png" />
   <meta property="og:site_name" content="Jeshwar D Portfolio" />
 
   <!-- ── Twitter Card ── -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Jeshwar D — Java Full Stack Developer" />
-  <meta name="twitter:description" content="Java Full Stack Developer specializing in Spring Boot, Angular & Microservices." />
+  <meta name="twitter:description"
+    content="Java Full Stack Developer specializing in Spring Boot, Angular & Microservices." />
   <meta name="twitter:image" content="/assets/images/og-image.png" />
 
   <!-- ── Manifest & Favicon ── -->
@@ -59,1029 +64,977 @@
 
 <body>
 
-<!-- ═══════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════
   PAGE LOADER
 ═══════════════════════════════════════════════════════ -->
-<div class="loader" id="pageLoader" role="status" aria-label="Loading portfolio">
-  <div class="loader__inner">
-    <div class="loader__logo">
-      <span style="color:var(--clr-accent)">&lt;</span>JD<span style="color:var(--clr-accent)">/&gt;</span>
+  <div class="loader" id="pageLoader" role="status" aria-label="Loading portfolio">
+    <div class="loader__inner">
+      <div class="loader__logo">
+        <span style="color:var(--clr-accent)">&lt;</span>JD<span style="color:var(--clr-accent)">/&gt;</span>
+      </div>
+      <div class="loader__bar">
+        <div class="loader__progress"></div>
+      </div>
+      <p style="font-size:0.75rem;color:var(--clr-text-3);font-family:var(--font-mono)">Initializing...</p>
     </div>
-    <div class="loader__bar"><div class="loader__progress"></div></div>
-    <p style="font-size:0.75rem;color:var(--clr-text-3);font-family:var(--font-mono)">Initializing...</p>
   </div>
-</div>
 
-<!-- ═══════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════
   NAVBAR
 ═══════════════════════════════════════════════════════ -->
-<header role="banner">
-  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="navbar__inner">
-      <!-- Logo -->
-      <a href="#hero" class="navbar__logo" aria-label="Jeshwar D — Home">
-        <span class="navbar__logo-bracket">&lt;</span>JD<span class="navbar__logo-bracket">/&gt;</span><span class="navbar__logo-dot" aria-hidden="true"></span>
-      </a>
-
-      <!-- Desktop Nav -->
-      <div class="navbar__nav" role="menubar">
-        <a href="#about"          class="navbar__link" role="menuitem">About</a>
-        <a href="#skills"         class="navbar__link" role="menuitem">Skills</a>
-        <a href="#experience"     class="navbar__link" role="menuitem">Experience</a>
-        <a href="#projects"       class="navbar__link" role="menuitem">Projects</a>
-        <a href="#certifications" class="navbar__link" role="menuitem">Certs</a>
-        <a href="#contact"        class="navbar__link" role="menuitem">Contact</a>
-      </div>
-
-      <div class="navbar__cta">
-        <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-sm" id="navResumeBtn" download aria-label="Download Jeshwar's resume">
-          <span aria-hidden="true">📄</span> Resume
+  <header role="banner">
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="navbar__inner">
+        <!-- Logo -->
+        <a href="#hero" class="navbar__logo" aria-label="Jeshwar D — Home">
+          <span class="navbar__logo-bracket">&lt;</span>JD<span class="navbar__logo-bracket">/&gt;</span><span
+            class="navbar__logo-dot" aria-hidden="true"></span>
         </a>
+
+        <!-- Desktop Nav -->
+        <div class="navbar__nav" role="menubar">
+          <a href="#about" class="navbar__link" role="menuitem">About</a>
+          <a href="#skills" class="navbar__link" role="menuitem">Skills</a>
+          <a href="#experience" class="navbar__link" role="menuitem">Experience</a>
+          <a href="#projects" class="navbar__link" role="menuitem">Projects</a>
+          <a href="#certifications" class="navbar__link" role="menuitem">Certs</a>
+          <a href="#contact" class="navbar__link" role="menuitem">Contact</a>
+        </div>
+
+        <div class="navbar__cta">
+          <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-sm" id="navResumeBtn" download
+            aria-label="Download Jeshwar's resume">
+            <span aria-hidden="true">📄</span> Resume
+          </a>
+        </div>
+
+        <!-- Hamburger -->
+        <button class="navbar__hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false"
+          aria-controls="mobileNav">
+          <span></span><span></span><span></span>
+        </button>
       </div>
+    </nav>
 
-      <!-- Hamburger -->
-      <button class="navbar__hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNav">
-        <span></span><span></span><span></span>
-      </button>
+    <!-- Mobile Nav -->
+    <div class="navbar__mobile" id="mobileNav" role="menu" aria-label="Mobile navigation">
+      <a href="#about" class="navbar__link" role="menuitem">About</a>
+      <a href="#skills" class="navbar__link" role="menuitem">Skills</a>
+      <a href="#experience" class="navbar__link" role="menuitem">Experience</a>
+      <a href="#projects" class="navbar__link" role="menuitem">Projects</a>
+      <a href="#certifications" class="navbar__link" role="menuitem">Certifications</a>
+      <a href="#resume" class="navbar__link" role="menuitem">Resume</a>
+      <a href="#contact" class="navbar__link" role="menuitem">Contact</a>
+      <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-sm"
+        style="margin-top:0.5rem;width:fit-content" download>📄 Download Resume</a>
     </div>
-  </nav>
+  </header>
 
-  <!-- Mobile Nav -->
-  <div class="navbar__mobile" id="mobileNav" role="menu" aria-label="Mobile navigation">
-    <a href="#about"          class="navbar__link" role="menuitem">About</a>
-    <a href="#skills"         class="navbar__link" role="menuitem">Skills</a>
-    <a href="#experience"     class="navbar__link" role="menuitem">Experience</a>
-    <a href="#projects"       class="navbar__link" role="menuitem">Projects</a>
-    <a href="#certifications" class="navbar__link" role="menuitem">Certifications</a>
-    <a href="#resume"         class="navbar__link" role="menuitem">Resume</a>
-    <a href="#contact"        class="navbar__link" role="menuitem">Contact</a>
-    <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-sm" style="margin-top:0.5rem;width:fit-content" download>📄 Download Resume</a>
-  </div>
-</header>
-
-<!-- ═══════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════
   HERO SECTION
 ═══════════════════════════════════════════════════════ -->
-<main id="main-content">
-<section class="hero" id="hero" aria-label="Hero section">
-  <!-- Background Elements -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--blue" style="width:600px;height:600px;top:-200px;right:-100px;opacity:0.5" aria-hidden="true"></div>
-  <div class="bg-glow bg-glow--purple" style="width:400px;height:400px;bottom:-100px;left:-100px;opacity:0.4" aria-hidden="true"></div>
+  <main id="main-content">
+    <section class="hero" id="hero" aria-label="Hero section">
+      <!-- Background Elements -->
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="bg-glow bg-glow--blue" style="width:600px;height:600px;top:-200px;right:-100px;opacity:0.5"
+        aria-hidden="true"></div>
+      <div class="bg-glow bg-glow--purple" style="width:400px;height:400px;bottom:-100px;left:-100px;opacity:0.4"
+        aria-hidden="true"></div>
 
-  <div class="container">
-    <div class="hero__grid">
-      <!-- Content -->
-      <div class="hero__content">
-        <div class="hero__eyebrow" role="text">
-          <span class="hero__eyebrow-dot" aria-hidden="true"></span>
-          Available for opportunities
-        </div>
+      <div class="container">
+        <div class="hero__grid">
+          <!-- Content -->
+          <div class="hero__content">
+            <div class="hero__eyebrow" role="text">
+              <span class="hero__eyebrow-dot" aria-hidden="true"></span>
+              Available for opportunities
+            </div>
 
-        <h1 class="hero__name">
-          <span class="hero__name-first">Jeshwar</span>
-          <span class="hero__name-last">D.</span>
-        </h1>
+            <h1 class="hero__name">
+              <span class="hero__name-first">Jeshwar</span>
+              <!-- <span class="hero__name-last">D</span> -->
+            </h1>
 
-        <div class="hero__typing-wrapper" aria-live="polite" aria-atomic="true">
-          <span class="hero__typing-prefix">I'm a </span><span class="hero__typing-text" id="typingText"></span><span class="hero__cursor" aria-hidden="true"></span>
-        </div>
+            <div class="hero__typing-wrapper" aria-live="polite" aria-atomic="true">
+              <span class="hero__typing-prefix">I'm a </span><span class="hero__typing-text"
+                id="typingText"></span><span class="hero__cursor" aria-hidden="true"></span>
+            </div>
 
-        <p class="hero__bio">
-          A passionate <strong>Java Full Stack Developer</strong> with <strong>2+ years</strong> of experience
-          building enterprise-grade applications. I craft scalable REST APIs with Spring Boot,
-          elegant frontends with Angular, and architect systems that handle real-world complexity.
-        </p>
+            <p class="hero__bio">
+              A passionate <strong>Software Developer</strong> with <strong>2.3 years</strong> of experience
+              in full-stack development using Java, Spring Boot, and Angular. Skilled in REST API development,
+              microservices, database optimization, and enterprise application development.
+            </p>
 
-        <div class="hero__cta">
-          <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-lg" id="heroResumeBtn" download aria-label="Download resume PDF">
-            <span aria-hidden="true">⬇</span> Download Resume
-          </a>
-          <a href="#projects" class="btn btn-outline btn-lg">
-            <span aria-hidden="true">🚀</span> View Projects
-          </a>
-          <a href="#contact" class="btn btn-ghost btn-lg">
-            <span aria-hidden="true">✉</span> Contact Me
-          </a>
-        </div>
+            <div class="hero__cta">
+              <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-lg" id="heroResumeBtn" download
+                aria-label="Download resume PDF">
+                <span aria-hidden="true">⬇</span> Download Resume
+              </a>
+              <a href="#projects" class="btn btn-outline btn-lg">
+                <span aria-hidden="true">🚀</span> View Projects
+              </a>
+              <a href="#contact" class="btn btn-ghost btn-lg">
+                <span aria-hidden="true">✉</span> Contact Me
+              </a>
+            </div>
 
-        <div class="hero__stats" role="list" aria-label="Professional statistics">
-          <div class="hero__stat" role="listitem">
-            <div class="hero__stat-value">2+</div>
-            <div class="hero__stat-label">Years Experience</div>
+            <div class="hero__stats" role="list" aria-label="Professional statistics">
+              <div class="hero__stat" role="listitem">
+                <div class="hero__stat-value">2.3</div>
+                <div class="hero__stat-label">Years Experience</div>
+              </div>
+              <div class="hero__stat" role="listitem">
+                <div class="hero__stat-value" id="heroProjectCount">3+</div>
+                <div class="hero__stat-label">Projects Built</div>
+              </div>
+              <div class="hero__stat" role="listitem">
+                <div class="hero__stat-value" id="heroTechCount">20+</div>
+                <div class="hero__stat-label">Technologies</div>
+              </div>
+            </div>
           </div>
-          <div class="hero__stat" role="listitem">
-            <div class="hero__stat-value" id="heroProjectCount">6+</div>
-            <div class="hero__stat-label">Projects Built</div>
-          </div>
-          <div class="hero__stat" role="listitem">
-            <div class="hero__stat-value" id="heroTechCount">20+</div>
-            <div class="hero__stat-label">Technologies</div>
+
+          <!-- Visual -->
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__image-frame">
+              <img src="assets/images/hero-illustration.png" alt="Jeshwar D — Developer Workspace" class="hero__image"
+                width="520" height="520" fetchpriority="high" />
+            </div>
+
+            <!-- Floating Badges -->
+            <div class="hero__badge hero__badge--1" aria-hidden="true">
+              <span class="hero__badge-dot"></span><span class="hero__badge-icon">☕</span> Java Backend
+            </div>
+            <div class="hero__badge hero__badge--2" aria-hidden="true">
+              <span class="hero__badge-dot"></span><span class="hero__badge-icon">🍃</span> Spring Boot
+            </div>
+            <div class="hero__badge hero__badge--3" aria-hidden="true">
+              <span class="hero__badge-dot"></span><span class="hero__badge-icon">🅰</span> Angular Dev
+            </div>
+            <div class="hero__badge hero__badge--4" aria-hidden="true">
+              <span class="hero__badge-dot"></span><span class="hero__badge-icon">🔗</span> REST APIs
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Visual -->
-      <div class="hero__visual" aria-hidden="true">
-        <div class="hero__image-frame">
-          <img src="assets/images/hero-illustration.png" alt="Jeshwar D — Developer Workspace" class="hero__image" width="520" height="520" fetchpriority="high" />
-        </div>
-
-        <!-- Floating Badges -->
-        <div class="hero__badge hero__badge--1" aria-hidden="true">
-          <span class="hero__badge-dot"></span><span class="hero__badge-icon">☕</span> Java Backend
-        </div>
-        <div class="hero__badge hero__badge--2" aria-hidden="true">
-          <span class="hero__badge-dot"></span><span class="hero__badge-icon">🍃</span> Spring Boot
-        </div>
-        <div class="hero__badge hero__badge--3" aria-hidden="true">
-          <span class="hero__badge-dot"></span><span class="hero__badge-icon">🅰</span> Angular Dev
-        </div>
-        <div class="hero__badge hero__badge--4" aria-hidden="true">
-          <span class="hero__badge-dot"></span><span class="hero__badge-icon">🔗</span> REST APIs
-        </div>
+      <!-- Scroll indicator -->
+      <div class="hero__scroll" aria-hidden="true">
+        <div class="hero__scroll-wheel"></div>
+        <span>scroll</span>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Scroll indicator -->
-  <div class="hero__scroll" aria-hidden="true">
-    <div class="hero__scroll-wheel"></div>
-    <span>scroll</span>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   VISITOR COUNTER STRIP
 ═══════════════════════════════════════════════════════ -->
-<div class="visitor-strip" role="region" aria-label="Site statistics">
-  <div class="container">
-    <div class="visitor-strip__inner">
-      <div class="visitor-stat">
-        <span class="visitor-stat__icon" aria-hidden="true">👁</span>
-        <div>
-          <div class="visitor-stat__value" id="totalVisitors">—</div>
-          <div class="visitor-stat__label">Total Visitors</div>
+    <!-- <div class="visitor-strip" role="region" aria-label="Site statistics">
+      <div class="container">
+        <div class="visitor-strip__inner">
+          <div class="visitor-stat">
+            <span class="visitor-stat__icon" aria-hidden="true">👁</span>
+            <div>
+              <div class="visitor-stat__value" id="totalVisitors">—</div>
+              <div class="visitor-stat__label">Total Visitors</div>
+            </div>
+          </div>
+          <div class="visitor-divider" aria-hidden="true"></div>
+          <div class="visitor-stat">
+            <span class="visitor-stat__icon" aria-hidden="true">🌍</span>
+            <div>
+              <div class="visitor-stat__value" id="totalCountries">—</div>
+              <div class="visitor-stat__label">Countries</div>
+            </div>
+          </div>
+          <div class="visitor-divider" aria-hidden="true"></div>
+          <div class="visitor-stat">
+            <span class="visitor-stat__icon" aria-hidden="true">📄</span>
+            <div>
+              <div class="visitor-stat__value" id="totalDownloads">—</div>
+              <div class="visitor-stat__label">Resume Downloads</div>
+            </div>
+          </div>
+          <div class="visitor-divider" aria-hidden="true"></div>
+          <div class="visitor-stat">
+            <span class="visitor-stat__icon" aria-hidden="true">💬</span>
+            <div>
+              <div class="visitor-stat__value" id="totalMessages">—</div>
+              <div class="visitor-stat__label">Messages</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="visitor-divider" aria-hidden="true"></div>
-      <div class="visitor-stat">
-        <span class="visitor-stat__icon" aria-hidden="true">🌍</span>
-        <div>
-          <div class="visitor-stat__value" id="totalCountries">—</div>
-          <div class="visitor-stat__label">Countries</div>
-        </div>
-      </div>
-      <div class="visitor-divider" aria-hidden="true"></div>
-      <div class="visitor-stat">
-        <span class="visitor-stat__icon" aria-hidden="true">📄</span>
-        <div>
-          <div class="visitor-stat__value" id="totalDownloads">—</div>
-          <div class="visitor-stat__label">Resume Downloads</div>
-        </div>
-      </div>
-      <div class="visitor-divider" aria-hidden="true"></div>
-      <div class="visitor-stat">
-        <span class="visitor-stat__icon" aria-hidden="true">💬</span>
-        <div>
-          <div class="visitor-stat__value" id="totalMessages">—</div>
-          <div class="visitor-stat__label">Messages</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+    </div> -->
 
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   ABOUT SECTION
 ═══════════════════════════════════════════════════════ -->
-<section class="section" id="about" aria-labelledby="about-heading">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-tag">About Me</div>
-      <h2 class="section-title" id="about-heading">The Developer <span class="text-gradient">Behind the Code</span></h2>
-      <p class="section-subtitle">Passionate about building systems that make an impact — one commit at a time.</p>
-    </div>
-
-    <div class="about__grid">
-      <!-- Image Column -->
-      <div class="about__image-col reveal reveal--left">
-        <div class="about__avatar-wrap">
-          <img src="assets/images/profile-avatar.png" alt="Jeshwar D — Professional headshot" class="about__avatar" width="380" height="380" loading="lazy" />
-          <div class="about__avatar-ring" aria-hidden="true"></div>
-          <div class="about__avatar-badge" aria-label="2+ years experience">2+ Yrs Experience</div>
-        </div>
-      </div>
-
-      <!-- Content Column -->
-      <div class="about__content reveal reveal--right">
-        <p class="about__bio">
-          Hi, I'm <strong>Jeshwar D</strong>, a dedicated Java Full Stack Developer based in <strong>India</strong>.
-          I specialize in building enterprise-grade applications using <strong>Java, Spring Boot,</strong> and <strong>Angular</strong>.
-          With 2+ years of hands-on experience, I've contributed to large-scale backend systems, designed robust REST APIs,
-          and delivered polished frontend experiences that serve real users.
-        </p>
-        <p class="about__bio">
-          My engineering philosophy centers on <strong>clean architecture, performance,</strong> and <strong>maintainability</strong>.
-          I'm always learning — whether it's mastering microservices patterns, exploring cloud-native solutions, or
-          sharpening my problem-solving skills through competitive programming.
-        </p>
-
-        <!-- Career Timeline -->
-        <h3 style="font-size:1.125rem;margin-bottom:1.5rem;color:var(--clr-heading)">Career Journey</h3>
-        <div class="timeline" role="list" aria-label="Career timeline">
-
-          <div class="timeline__item" role="listitem">
-            <div class="timeline__dot" aria-hidden="true"></div>
-            <div class="timeline__date">2024 — Present</div>
-            <div class="timeline__title">Java Full Stack Developer</div>
-            <div class="timeline__company">Enterprise Software Company · Full-time</div>
-            <div class="timeline__desc">
-              Building and maintaining enterprise Java applications. Designed REST APIs consumed by 10,000+ users.
-              Led migration of legacy monolith to microservices architecture using Spring Boot and Docker.
-            </div>
-          </div>
-
-          <div class="timeline__item" role="listitem">
-            <div class="timeline__dot" aria-hidden="true"></div>
-            <div class="timeline__date">2023 — 2024</div>
-            <div class="timeline__title">Java Backend Developer</div>
-            <div class="timeline__company">IT Services Company · Full-time</div>
-            <div class="timeline__desc">
-              Developed backend services for insurance and risk management domains. Implemented Spring Security with JWT,
-              optimized complex Hibernate queries improving performance by 40%.
-            </div>
-          </div>
-
-          <div class="timeline__item" role="listitem">
-            <div class="timeline__dot" aria-hidden="true"></div>
-            <div class="timeline__date">2022 — 2023</div>
-            <div class="timeline__title">Software Engineering Graduate</div>
-            <div class="timeline__company">B.E. Computer Science</div>
-            <div class="timeline__desc">
-              Graduated with distinction. Specialized in object-oriented design, database systems, and distributed computing.
-              Built multiple projects using Java, Angular and MySQL during coursework.
-            </div>
-          </div>
-
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">About Me</div>
+          <h2 class="section-title" id="about-heading">The Developer <span class="text-gradient">Behind the Code</span>
+          </h2>
+          <p class="section-subtitle">Passionate about building systems that make an impact — one commit at a time.</p>
         </div>
 
-        <!-- Education & Achievements -->
-        <div class="info-cards">
-          <div class="info-card reveal reveal--delay-1">
-            <div class="info-card__icon" aria-hidden="true">🎓</div>
-            <div class="info-card__title">B.E. Computer Science</div>
-            <div class="info-card__sub">Bachelor of Engineering</div>
-            <div class="info-card__meta">2018 – 2022 · India</div>
+        <div class="about__grid">
+          <!-- Image Column -->
+          <div class="about__image-col reveal reveal--left">
+            <div class="about__avatar-wrap">
+              <img src="assets/images/profile-avatar.png" alt="Jeshwar D — Professional headshot" class="about__avatar"
+                width="380" height="380" loading="lazy" />
+              <div class="about__avatar-ring" aria-hidden="true"></div>
+              <div class="about__avatar-badge" aria-label="2.3 years experience">2.3 Yrs Experience</div>
+            </div>
           </div>
-          <div class="info-card reveal reveal--delay-2">
-            <div class="info-card__icon" aria-hidden="true">🏆</div>
-            <div class="info-card__title">Top Performer</div>
-            <div class="info-card__sub">Quarterly recognition award for exceptional project delivery and code quality</div>
-            <div class="info-card__meta">2024</div>
-          </div>
-          <div class="info-card reveal reveal--delay-3">
-            <div class="info-card__icon" aria-hidden="true">⚡</div>
-            <div class="info-card__title">API Performance Win</div>
-            <div class="info-card__sub">Reduced API response time by 60% through caching & query optimization</div>
-            <div class="info-card__meta">2024</div>
-          </div>
-          <div class="info-card reveal reveal--delay-4">
-            <div class="info-card__icon" aria-hidden="true">🌐</div>
-            <div class="info-card__title">Open Source Contributor</div>
-            <div class="info-card__sub">Active contributor to Java and Spring Boot community projects on GitHub</div>
-            <div class="info-card__meta">2023 – Present</div>
+
+          <div class="about__content reveal reveal--right">
+            <p class="about__bio">
+              Hi, I'm <strong>Jeshwar D</strong>, a dedicated Software Developer based in <strong>Chennai, Tamil Nadu</strong>.
+              I specialize in building enterprise-grade applications using <strong>Java, Spring Boot,</strong> and
+              <strong>Angular</strong>.
+              With 2.3 years of hands-on experience, I've delivered end-to-end modules for live production systems,
+              designed robust REST APIs, and built polished frontend experiences that serve real business users.
+            </p>
+            <p class="about__bio">
+              My engineering philosophy centers on <strong>clean architecture, performance,</strong> and
+              <strong>maintainability</strong>.
+              I leverage AI-assisted development tools and continuously explore microservices patterns,
+              application security (VAPT), and cloud-native deployment to deliver production-ready solutions.
+            </p>
+
+            <!-- Career Timeline -->
+            <h3 style="font-size:1.125rem;margin-bottom:1.5rem;color:var(--clr-heading)">Career Journey</h3>
+            <div class="timeline" role="list" aria-label="Career timeline">
+
+              <div class="timeline__item" role="listitem">
+                <div class="timeline__dot" aria-hidden="true"></div>
+                <div class="timeline__date">Aug 2024 — Nov 2026</div>
+                <div class="timeline__title">Full Stack Developer</div>
+                <div class="timeline__company">Lissomsoft Technologies · Full-time · Chennai, TN</div>
+                <div class="timeline__desc">
+                  Developed and delivered 8 enterprise application modules using Angular, TypeScript, Java,
+                  Spring Boot, Hibernate, JPA, MySQL, PostgreSQL, and MS SQL Server. Independently owned
+                  end-to-end delivery of 4 modules for the Tata Capital Limited (TCL) project — from BRD
+                  documentation to production deployment and post-production support. Supported ~300 employees
+                  in live business operations.
+                </div>
+              </div>
+
+              <!-- <div class="timeline__item" role="listitem">
+                <div class="timeline__dot" aria-hidden="true"></div>
+                <div class="timeline__date">Jun 2018 — Apr 2021</div>
+                <div class="timeline__title">B.Sc. Computer Science</div>
+                <div class="timeline__company">University of Madras · Chennai, TN</div>
+                <div class="timeline__desc">
+                  Graduated with a Bachelor of Science in Computer Science. Built strong foundations
+                  in object-oriented design, database systems, and software engineering principles.
+                </div>
+              </div> -->
+
+            </div>
+
+            <!-- Education & Highlights -->
+            <div class="info-cards">
+              <div class="info-card reveal reveal--delay-1">
+                <div class="info-card__icon" aria-hidden="true">🎓</div>
+                <div class="info-card__title">B.Sc. Computer Science</div>
+                <div class="info-card__sub">University of Madras</div>
+                <div class="info-card__meta">2018 – 2021 · Chennai, TN</div>
+              </div>
+              <div class="info-card reveal reveal--delay-2">
+                <div class="info-card__icon" aria-hidden="true">🏢</div>
+                <div class="info-card__title">Enterprise Delivery</div>
+                <div class="info-card__sub">4 modules independently delivered end-to-end for Tata Capital Limited in production</div>
+                <div class="info-card__meta">2025 – 2026</div>
+              </div>
+              <div class="info-card reveal reveal--delay-3">
+                <div class="info-card__icon" aria-hidden="true">⚡</div>
+                <div class="info-card__title">Performance Optimization</div>
+                <div class="info-card__sub">Spring Boot caching & optimized DB queries to improve application response times</div>
+                <div class="info-card__meta">TCL Project · 2025</div>
+              </div>
+              <div class="info-card reveal reveal--delay-4">
+                <div class="info-card__icon" aria-hidden="true">🔒</div>
+                <div class="info-card__title">Security (VAPT)</div>
+                <div class="info-card__sub">Addressed VAPT findings to strengthen application security and compliance</div>
+                <div class="info-card__meta">2025</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   SKILLS SECTION
 ═══════════════════════════════════════════════════════ -->
-<section class="section section--alt" id="skills" aria-labelledby="skills-heading">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-tag">Tech Stack</div>
-      <h2 class="section-title" id="skills-heading">Skills & <span class="text-gradient">Technologies</span></h2>
-      <p class="section-subtitle">A curated set of tools and technologies I use to build production-grade software.</p>
-    </div>
-
-    <div class="skills__categories">
-
-      <!-- Backend -->
-      <div class="skill-category reveal">
-        <div class="skill-category__header">
-          <span class="skill-category__icon" aria-hidden="true">⚙️</span>
-          <h3 class="skill-category__title">Backend Development</h3>
-          <div class="skill-category__line" aria-hidden="true"></div>
+    <section class="section section--alt" id="skills" aria-labelledby="skills-heading">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Tech Stack</div>
+          <h2 class="section-title" id="skills-heading">Skills & <span class="text-gradient">Technologies</span></h2>
+          <p class="section-subtitle">A curated set of tools and technologies I use to build production-grade software.
+          </p>
         </div>
-        <div class="skill-grid" role="list" aria-label="Backend skills">
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">☕</span> Java</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🍃</span> Spring Boot</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🔒</span> Spring Security</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🗄️</span> Hibernate</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📊</span> Spring Data JPA</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🔗</span> REST APIs</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🔑</span> JWT Auth</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🏗️</span> Microservices</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📦</span> Maven</div>
+
+        <div class="skills__categories">
+
+          <!-- Backend -->
+          <div class="skill-category reveal">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">⚙️</span>
+              <h3 class="skill-category__title">Backend Development</h3>
+              <div class="skill-category__line" aria-hidden="true"></div>
+            </div>
+            <div class="skill-grid" role="list" aria-label="Backend skills">
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">☕</span> Java
+              </div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🍃</span> Spring
+                Boot</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🔒</span> Spring
+                Security</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🗄️</span>
+                Hibernate</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📊</span> Spring
+                Data JPA</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🔗</span> REST
+                APIs</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🔑</span> JWT
+                Auth</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🏗️</span>
+                Microservices</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📦</span> Maven
+              </div>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="skill-category reveal reveal--delay-1">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">🎨</span>
+              <h3 class="skill-category__title">Frontend Development</h3>
+              <div class="skill-category__line" aria-hidden="true"></div>
+            </div>
+            <div class="skill-grid" role="list" aria-label="Frontend skills">
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🅰</span>
+                Angular</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📘</span>
+                TypeScript</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🟨</span>
+                JavaScript</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🌐</span> HTML5
+              </div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🎨</span> CSS3
+              </div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🌊</span>
+                Tailwind CSS</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🅿️</span>
+                PrimeNG</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🅱️</span>
+                Bootstrap</div>
+            </div>
+          </div>
+
+          <!-- Database -->
+          <div class="skill-category reveal reveal--delay-2">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">🗃️</span>
+              <h3 class="skill-category__title">Database</h3>
+              <div class="skill-category__line" aria-hidden="true"></div>
+            </div>
+            <div class="skill-grid" role="list" aria-label="Database skills">
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐬</span> MySQL
+              </div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐘</span>
+                PostgreSQL</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🗃️</span>
+                MS SQL Server</div>
+            </div>
+          </div>
+
+          <!-- Cloud & Deployment -->
+          <div class="skill-category reveal reveal--delay-3">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">☁️</span>
+              <h3 class="skill-category__title">DevOps & Deployment</h3>
+              <div class="skill-category__line" aria-hidden="true"></div>
+            </div>
+            <div class="skill-grid" role="list" aria-label="DevOps skills">
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐳</span> Docker
+              </div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐧</span> Linux
+              </div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐱</span> Apache Tomcat</div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="skill-category reveal reveal--delay-4">
+            <div class="skill-category__header">
+              <span class="skill-category__icon" aria-hidden="true">🛠️</span>
+              <h3 class="skill-category__title">Tools & Environment</h3>
+              <div class="skill-category__line" aria-hidden="true"></div>
+            </div>
+            <div class="skill-grid" role="list" aria-label="Tools">
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">💡</span>
+                IntelliJ IDEA</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📝</span> VS
+                Code</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📮</span>
+                Postman</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🤖</span> Claude
+                AI</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">✏️</span> Cursor</div>
+              <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🚀</span> Antigravity</div>
+            </div>
+          </div>
+
         </div>
       </div>
+    </section>
 
-      <!-- Frontend -->
-      <div class="skill-category reveal reveal--delay-1">
-        <div class="skill-category__header">
-          <span class="skill-category__icon" aria-hidden="true">🎨</span>
-          <h3 class="skill-category__title">Frontend Development</h3>
-          <div class="skill-category__line" aria-hidden="true"></div>
-        </div>
-        <div class="skill-grid" role="list" aria-label="Frontend skills">
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🅰</span> Angular</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📘</span> TypeScript</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🟨</span> JavaScript</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🌐</span> HTML5</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🎨</span> CSS3</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🌊</span> Tailwind CSS</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🅿️</span> PrimeNG</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🅱️</span> Bootstrap</div>
-        </div>
-      </div>
-
-      <!-- Database -->
-      <div class="skill-category reveal reveal--delay-2">
-        <div class="skill-category__header">
-          <span class="skill-category__icon" aria-hidden="true">🗃️</span>
-          <h3 class="skill-category__title">Database</h3>
-          <div class="skill-category__line" aria-hidden="true"></div>
-        </div>
-        <div class="skill-grid" role="list" aria-label="Database skills">
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐬</span> MySQL</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐘</span> PostgreSQL</div>
-        </div>
-      </div>
-
-      <!-- Cloud & Deployment -->
-      <div class="skill-category reveal reveal--delay-3">
-        <div class="skill-category__header">
-          <span class="skill-category__icon" aria-hidden="true">☁️</span>
-          <h3 class="skill-category__title">Cloud & Deployment</h3>
-          <div class="skill-category__line" aria-hidden="true"></div>
-        </div>
-        <div class="skill-grid" role="list" aria-label="Cloud skills">
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">▲</span> Vercel</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">⚡</span> Supabase</div>
-        </div>
-      </div>
-
-      <!-- Tools -->
-      <div class="skill-category reveal reveal--delay-4">
-        <div class="skill-category__header">
-          <span class="skill-category__icon" aria-hidden="true">🛠️</span>
-          <h3 class="skill-category__title">Tools & Environment</h3>
-          <div class="skill-category__line" aria-hidden="true"></div>
-        </div>
-        <div class="skill-grid" role="list" aria-label="Tools">
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐳</span> Docker</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐙</span> Git & GitHub</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📮</span> Postman</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">💡</span> IntelliJ IDEA</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">📝</span> VS Code</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🗄️</span> DBeaver</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🐧</span> Linux</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">🤖</span> Claude AI</div>
-          <div class="skill-card" role="listitem"><span class="skill-card__icon" aria-hidden="true">💬</span> ChatGPT</div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   EXPERIENCE SECTION
 ═══════════════════════════════════════════════════════ -->
-<section class="section" id="experience" aria-labelledby="exp-heading">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-tag">Experience</div>
-      <h2 class="section-title" id="exp-heading">Professional <span class="text-gradient">Journey</span></h2>
-      <p class="section-subtitle">Delivering high-impact solutions across enterprise software development.</p>
-    </div>
-
-    <div class="exp-timeline">
-      <div class="exp-timeline__line" aria-hidden="true"></div>
-
-      <!-- Experience 1 -->
-      <div class="exp-item reveal">
-        <div class="exp-item__meta">
-          <div class="exp-item__date">2024 — Present</div>
-          <div class="exp-item__duration">~1 year</div>
+    <section class="section" id="experience" aria-labelledby="exp-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Experience</div>
+          <h2 class="section-title" id="exp-heading">Professional <span class="text-gradient">Journey</span></h2>
+          <p class="section-subtitle">Delivering high-impact solutions across enterprise software development.</p>
         </div>
-        <div class="exp-item__card">
-          <div class="exp-card glass-card" style="--tw-translate-y:0;transform:none">
-            <div class="exp-card__company">
-              <div class="exp-card__logo" aria-hidden="true">JS</div>
-              <div>
-                <div class="exp-card__name">Enterprise Software Ltd.</div>
-                <div class="exp-card__role">Java Full Stack Developer · Full-time · India</div>
+
+        <div class="exp-timeline">
+          <div class="exp-timeline__line" aria-hidden="true"></div>
+
+          <!-- Experience 1: Lissomsoft -->
+          <div class="exp-item reveal">
+            <div class="exp-item__meta">
+              <div class="exp-item__date">Aug 2024 — Nov 2026</div>
+              <div class="exp-item__duration">2.3 years</div>
+            </div>
+            <div class="exp-item__card">
+              <div class="exp-card glass-card" style="--tw-translate-y:0;transform:none">
+                <div class="exp-card__company">
+                  <div class="exp-card__logo" aria-hidden="true">LS</div>
+                  <div>
+                    <div class="exp-card__name">Lissomsoft Technologies</div>
+                    <div class="exp-card__role">Full Stack Developer · Full-time · Chennai, TN</div>
+                  </div>
+                </div>
+                <p class="exp-card__desc">
+                  Developed and delivered 8 enterprise application modules across multiple client projects.
+                  Independently owned end-to-end delivery of 4 modules for the Tata Capital Limited (TCL) project,
+                  from business requirement analysis and BRD documentation to workflow design, development, UAT,
+                  production deployment, and post-production support. Supporting business operations for approximately
+                  300 employees.
+                </p>
+                <div class="exp-card__achievements" role="list" aria-label="Key achievements">
+                  <div class="exp-card__achievement" role="listitem">Developed 8 enterprise modules using Angular, TypeScript, Java, Spring Boot, Hibernate, JPA, MySQL, PostgreSQL, and MS SQL Server</div>
+                  <div class="exp-card__achievement" role="listitem">Independently delivered 4 modules end-to-end for Tata Capital Limited (TCL) live production — supporting ~300 employees</div>
+                  <div class="exp-card__achievement" role="listitem">Set up and configured UAT and production environments using Docker and Linux, including server configuration and troubleshooting</div>
+                  <div class="exp-card__achievement" role="listitem">Implemented Spring Boot caching and RabbitMQ for async email notifications and automated escalation workflows</div>
+                  <div class="exp-card__achievement" role="listitem">Addressed VAPT findings to strengthen application security and compliance</div>
+                </div>
+                <div class="exp-card__tags">
+                  <span class="badge badge-blue">Java 17</span>
+                  <span class="badge badge-blue">Spring Boot</span>
+                  <span class="badge badge-purple">Angular</span>
+                  <span class="badge badge-green">Docker</span>
+                  <span class="badge badge-orange">MySQL</span>
+                  <span class="badge badge-blue">Microservices</span>
+                  <span class="badge badge-orange">RabbitMQ</span>
+                </div>
               </div>
             </div>
-            <p class="exp-card__desc">
-              Architecting and developing scalable enterprise applications serving 10,000+ users.
-              Leading the design of microservices architecture, building robust REST APIs, and
-              delivering Angular-based frontend dashboards for complex business workflows.
-            </p>
-            <div class="exp-card__achievements" role="list" aria-label="Key achievements">
-              <div class="exp-card__achievement" role="listitem">Architected RESTful APIs using Spring Boot, reducing system latency by 35% through strategic caching</div>
-              <div class="exp-card__achievement" role="listitem">Migrated monolithic legacy application to microservices — deployed using Docker</div>
-              <div class="exp-card__achievement" role="listitem">Implemented JWT-based authentication system with Spring Security, enhancing application security</div>
-              <div class="exp-card__achievement" role="listitem">Built Angular 17 dashboard with PrimeNG components, improving UX for 500+ daily users</div>
-              <div class="exp-card__achievement" role="listitem">Integrated CI/CD pipeline reducing deployment time from 2 hours to 15 minutes</div>
-            </div>
-            <div class="exp-card__tags">
-              <span class="badge badge-blue">Java 17</span>
-              <span class="badge badge-blue">Spring Boot</span>
-              <span class="badge badge-purple">Angular</span>
-              <span class="badge badge-green">Docker</span>
-              <span class="badge badge-orange">MySQL</span>
-              <span class="badge badge-blue">Microservices</span>
-            </div>
           </div>
+
         </div>
       </div>
+    </section>
 
-      <!-- Experience 2 -->
-      <div class="exp-item reveal reveal--delay-2">
-        <div class="exp-item__meta">
-          <div class="exp-item__date">2023 — 2024</div>
-          <div class="exp-item__duration">~1 year</div>
-        </div>
-        <div class="exp-item__card">
-          <div class="exp-card glass-card" style="--tw-translate-y:0;transform:none">
-            <div class="exp-card__company">
-              <div class="exp-card__logo" aria-hidden="true">IT</div>
-              <div>
-                <div class="exp-card__name">IT Services Company</div>
-                <div class="exp-card__role">Java Backend Developer · Full-time · India</div>
-              </div>
-            </div>
-            <p class="exp-card__desc">
-              Developed backend services for insurance and risk management domain applications.
-              Focused on high-performance database design, Spring Data JPA optimizations, and
-              secure multi-tenant application architecture.
-            </p>
-            <div class="exp-card__achievements" role="list" aria-label="Key achievements">
-              <div class="exp-card__achievement" role="listitem">Designed and implemented 40+ REST API endpoints for insurance policy management system</div>
-              <div class="exp-card__achievement" role="listitem">Optimized Hibernate queries and indexing strategy, improving query response by 40%</div>
-              <div class="exp-card__achievement" role="listitem">Built risk scoring engine processing 5,000+ risk assessments daily with 99.9% uptime</div>
-              <div class="exp-card__achievement" role="listitem">Integrated third-party payment APIs (Razorpay) for premium collection workflow</div>
-            </div>
-            <div class="exp-card__tags">
-              <span class="badge badge-blue">Java</span>
-              <span class="badge badge-blue">Spring Boot</span>
-              <span class="badge badge-blue">Spring Security</span>
-              <span class="badge badge-orange">Hibernate</span>
-              <span class="badge badge-green">PostgreSQL</span>
-              <span class="badge badge-purple">REST API</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   PROJECTS SECTION
 ═══════════════════════════════════════════════════════ -->
-<section class="section section--alt" id="projects" aria-labelledby="projects-heading">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-tag">Projects</div>
-      <h2 class="section-title" id="projects-heading">Featured <span class="text-gradient">Projects</span></h2>
-      <p class="section-subtitle">Real-world enterprise applications built with production-grade code quality.</p>
-    </div>
+    <section class="section section--alt" id="projects" aria-labelledby="projects-heading">
+      <div class="bg-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Projects</div>
+          <h2 class="section-title" id="projects-heading">Featured <span class="text-gradient">Projects</span></h2>
+          <p class="section-subtitle">Real-world enterprise applications built with production-grade code quality.</p>
+        </div>
 
-    <div class="projects__grid">
+        <div class="projects__grid">
 
-      <!-- Project 1: Incident Management -->
-      <article class="project-card reveal" aria-labelledby="proj1-title">
-        <div class="project-card__image">
-          <img src="assets/images/project-incident-mgmt.png" alt="Incident Management System dashboard screenshot" loading="lazy" width="400" height="200" />
-          <div class="project-card__overlay">
-            <div class="project-card__overlay-links">
-              <a href="#" class="btn btn-primary btn-sm" aria-label="View Incident Management System on GitHub">⌥ GitHub</a>
-              <a href="#" class="btn btn-outline btn-sm" aria-label="View Incident Management System live demo">↗ Demo</a>
+          <!-- Project 1: Tata Capital Limited – Risk Management -->
+          <article class="project-card reveal" aria-labelledby="proj1-title">
+            <div class="project-card__image">
+              <img src="assets/images/project-risk-mgmt.png" alt="Tata Capital – Enterprise Risk Management dashboard"
+                loading="lazy" width="400" height="200" />
+              <div class="project-card__overlay">
+                <div class="project-card__overlay-links">
+                  <a href="#" class="btn btn-outline btn-sm" aria-label="Enterprise Risk Management — private repo">🔒 Private</a>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card__body">
-          <div class="project-card__number" aria-label="Project 1 of 6">01</div>
-          <h3 class="project-card__title" id="proj1-title">Incident Management System</h3>
-          <p class="project-card__desc">
-            Enterprise-grade ITIL-compliant incident tracking system. Manages tickets across severity levels, SLA monitoring, escalation workflows, and real-time dashboards for IT operations teams.
-          </p>
-          <div class="project-card__tech" aria-label="Technologies used">
-            <span class="project-card__tag">Java 17</span>
-            <span class="project-card__tag">Spring Boot</span>
-            <span class="project-card__tag">Angular</span>
-            <span class="project-card__tag">MySQL</span>
-            <span class="project-card__tag">Docker</span>
-          </div>
-          <div class="project-card__actions">
-            <a href="#" class="btn btn-outline btn-sm" aria-label="GitHub repository for Incident Management System">⌥ GitHub</a>
-            <a href="#" class="btn btn-primary btn-sm" aria-label="Live demo for Incident Management System">↗ Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 2: Risk Management -->
-      <article class="project-card reveal reveal--delay-1" aria-labelledby="proj2-title">
-        <div class="project-card__image">
-          <img src="assets/images/project-risk-mgmt.png" alt="Enterprise Risk Management dashboard screenshot" loading="lazy" width="400" height="200" />
-          <div class="project-card__overlay">
-            <div class="project-card__overlay-links">
-              <a href="#" class="btn btn-primary btn-sm">⌥ GitHub</a>
-              <a href="#" class="btn btn-outline btn-sm">↗ Demo</a>
+            <div class="project-card__body">
+              <div class="project-card__number" aria-label="Project 1 of 3">01</div>
+              <h3 class="project-card__title" id="proj1-title">Tata Capital Limited — Enterprise Risk Management</h3>
+              <p class="project-card__desc">
+                Business workflow engine with role-based approvals, review processes, and data validation for
+                enterprise risk management operations supporting ~300 employees. Integrated RabbitMQ for async
+                email notifications and escalation workflows. Addressed VAPT findings for security compliance.
+              </p>
+              <div class="project-card__tech" aria-label="Technologies used">
+                <span class="project-card__tag">Java</span>
+                <span class="project-card__tag">Spring Boot</span>
+                <span class="project-card__tag">Angular</span>
+                <span class="project-card__tag">MySQL</span>
+                <span class="project-card__tag">Docker</span>
+                <span class="project-card__tag">RabbitMQ</span>
+              </div>
+              <div class="project-card__actions">
+                <span class="btn btn-outline btn-sm" style="cursor:default;opacity:0.6">🔒 Private Project</span>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card__body">
-          <div class="project-card__number" aria-label="Project 2 of 6">02</div>
-          <h3 class="project-card__title" id="proj2-title">Enterprise Risk Management</h3>
-          <p class="project-card__desc">
-            Comprehensive risk assessment and mitigation platform. Features risk heatmaps, scoring engine processing 5,000+ assessments/day, regulatory reporting, and multi-level approval workflows.
-          </p>
-          <div class="project-card__tech" aria-label="Technologies used">
-            <span class="project-card__tag">Spring Boot</span>
-            <span class="project-card__tag">Angular</span>
-            <span class="project-card__tag">PostgreSQL</span>
-            <span class="project-card__tag">Spring Security</span>
-            <span class="project-card__tag">JWT</span>
-          </div>
-          <div class="project-card__actions">
-            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
-            <a href="#" class="btn btn-primary btn-sm">↗ Live Demo</a>
-          </div>
-        </div>
-      </article>
+          </article>
 
-      <!-- Project 3: Insurance Workflow -->
-      <article class="project-card reveal reveal--delay-2" aria-labelledby="proj3-title">
-        <div class="project-card__image">
-          <img src="assets/images/project-insurance.png" alt="Insurance Workflow System screenshot" loading="lazy" width="400" height="200" />
-          <div class="project-card__overlay">
-            <div class="project-card__overlay-links">
-              <a href="#" class="btn btn-primary btn-sm">⌥ GitHub</a>
-              <a href="#" class="btn btn-outline btn-sm">↗ Demo</a>
+          <!-- Project 2: DCB Bank – Incident Management -->
+          <article class="project-card reveal reveal--delay-1" aria-labelledby="proj2-title">
+            <div class="project-card__image">
+              <img src="assets/images/project-incident-mgmt.png" alt="DCB Bank Incident Management System dashboard"
+                loading="lazy" width="400" height="200" />
+              <div class="project-card__overlay">
+                <div class="project-card__overlay-links">
+                  <a href="#" class="btn btn-outline btn-sm">🔒 Private</a>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card__body">
-          <div class="project-card__number" aria-label="Project 3 of 6">03</div>
-          <h3 class="project-card__title" id="proj3-title">Insurance Workflow System</h3>
-          <p class="project-card__desc">
-            End-to-end insurance policy management platform covering application processing, underwriting, claims, and premium collection. Integrated Razorpay for payment processing.
-          </p>
-          <div class="project-card__tech" aria-label="Technologies used">
-            <span class="project-card__tag">Java</span>
-            <span class="project-card__tag">Spring Boot</span>
-            <span class="project-card__tag">Hibernate</span>
-            <span class="project-card__tag">Razorpay API</span>
-            <span class="project-card__tag">MySQL</span>
-          </div>
-          <div class="project-card__actions">
-            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
-            <a href="#" class="btn btn-primary btn-sm">↗ Live Demo</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Project 4: Interview Platform -->
-      <article class="project-card reveal reveal--delay-3" aria-labelledby="proj4-title">
-        <div class="project-card__image">
-          <img src="assets/images/project-interview.png" alt="Interview Preparation Platform screenshot" loading="lazy" width="400" height="200" />
-          <div class="project-card__overlay">
-            <div class="project-card__overlay-links">
-              <a href="#" class="btn btn-primary btn-sm">⌥ GitHub</a>
-              <a href="#" class="btn btn-outline btn-sm">↗ Demo</a>
+            <div class="project-card__body">
+              <div class="project-card__number" aria-label="Project 2 of 3">02</div>
+              <h3 class="project-card__title" id="proj2-title">DCB Bank — Incident Management Module</h3>
+              <p class="project-card__desc">
+                Developed and configured Incident Management screens using Angular, integrating frontend components
+                with Spring Boot REST APIs. Implemented incident workflows, status transitions, form validations,
+                dynamic fields, and master data integration. Two-tier Docker deployment on Linux server.
+              </p>
+              <div class="project-card__tech" aria-label="Technologies used">
+                <span class="project-card__tag">Angular</span>
+                <span class="project-card__tag">Java Spring Boot</span>
+                <span class="project-card__tag">MS SQL Server</span>
+                <span class="project-card__tag">Docker</span>
+              </div>
+              <div class="project-card__actions">
+                <span class="btn btn-outline btn-sm" style="cursor:default;opacity:0.6">🔒 Private Project</span>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card__body">
-          <div class="project-card__number" aria-label="Project 4 of 6">04</div>
-          <h3 class="project-card__title" id="proj4-title">Interview Preparation Platform</h3>
-          <p class="project-card__desc">
-            Full-stack learning platform with curated Java, Spring Boot, DSA, and SQL interview questions. Features progress tracking, difficulty filters, code editor, and topic-wise organization.
-          </p>
-          <div class="project-card__tech" aria-label="Technologies used">
-            <span class="project-card__tag">Spring Boot</span>
-            <span class="project-card__tag">Angular</span>
-            <span class="project-card__tag">MySQL</span>
-            <span class="project-card__tag">TypeScript</span>
-          </div>
-          <div class="project-card__actions">
-            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
-            <a href="#" class="btn btn-primary btn-sm">↗ Live Demo</a>
-          </div>
-        </div>
-      </article>
+          </article>
 
-      <!-- Project 5: Employee Task Transfer -->
-      <article class="project-card reveal" aria-labelledby="proj5-title">
-        <div class="project-card__image">
-          <img src="assets/images/project-employee-transfer.png" alt="Employee Task Transfer System screenshot" loading="lazy" width="400" height="200" />
-          <div class="project-card__overlay">
-            <div class="project-card__overlay-links">
-              <a href="#" class="btn btn-primary btn-sm">⌥ GitHub</a>
-              <a href="#" class="btn btn-outline btn-sm">↗ Demo</a>
+          <!-- Project 3: Credit Access Grameen – Fraud Risk Management -->
+          <article class="project-card reveal reveal--delay-2" aria-labelledby="proj3-title">
+            <div class="project-card__image">
+              <img src="assets/images/project-insurance.png" alt="Credit Access Grameen Fraud Risk Management"
+                loading="lazy" width="400" height="200" />
+              <div class="project-card__overlay">
+                <div class="project-card__overlay-links">
+                  <a href="#" class="btn btn-outline btn-sm">🔒 Private</a>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-        <div class="project-card__body">
-          <div class="project-card__number" aria-label="Project 5 of 6">05</div>
-          <h3 class="project-card__title" id="proj5-title">Employee Task Transfer System</h3>
-          <p class="project-card__desc">
-            HR workflow application enabling seamless task and responsibility transfer between employees during role changes or exits. Features approval chains, audit logs, and org chart integration.
-          </p>
-          <div class="project-card__tech" aria-label="Technologies used">
-            <span class="project-card__tag">Spring Boot</span>
-            <span class="project-card__tag">Angular</span>
-            <span class="project-card__tag">Spring Security</span>
-            <span class="project-card__tag">PostgreSQL</span>
-          </div>
-          <div class="project-card__actions">
-            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
-            <a href="#" class="btn btn-primary btn-sm">↗ Live Demo</a>
-          </div>
-        </div>
-      </article>
+            <div class="project-card__body">
+              <div class="project-card__number" aria-label="Project 3 of 3">03</div>
+              <h3 class="project-card__title" id="proj3-title">Credit Access Grameen — Fraud Risk Management</h3>
+              <p class="project-card__desc">
+                End-to-end Fraud Risk Management module tracking financial loss incidents across initiation,
+                investigation, review, and closure. Built responsive UI with Angular &amp; Bootstrap, REST APIs
+                with Spring Boot, and ApexCharts dashboards. Migrated ~45,000 historical records from Excel.
+                Developed RBI regulatory fraud reports using JasperReports.
+              </p>
+              <div class="project-card__tech" aria-label="Technologies used">
+                <span class="project-card__tag">Java</span>
+                <span class="project-card__tag">Angular</span>
+                <span class="project-card__tag">MySQL</span>
+                <span class="project-card__tag">Apache Tomcat</span>
+                <span class="project-card__tag">JasperReports</span>
+                <span class="project-card__tag">ApexCharts</span>
+              </div>
+              <div class="project-card__actions">
+                <span class="btn btn-outline btn-sm" style="cursor:default;opacity:0.6">🔒 Private Project</span>
+              </div>
+            </div>
+          </article>
 
-      <!-- Project 6: Portfolio -->
-      <article class="project-card reveal reveal--delay-1" aria-labelledby="proj6-title">
-        <div class="project-card__image" style="background:linear-gradient(135deg,#050d1a,#112040);height:200px;display:flex;align-items:center;justify-content:center">
-          <div style="font-family:var(--clr-heading);font-size:3rem;font-weight:900;color:var(--clr-accent);font-family:monospace">&lt;JD/&gt;</div>
-        </div>
-        <div class="project-card__body">
-          <div class="project-card__number" aria-label="Project 6 of 6">06</div>
-          <h3 class="project-card__title" id="proj6-title">Developer Portfolio Website</h3>
-          <p class="project-card__desc">
-            This very portfolio — a premium, production-ready personal website with Supabase analytics, visitor tracking, contact management, admin dashboard, and full SEO optimization.
-          </p>
-          <div class="project-card__tech" aria-label="Technologies used">
-            <span class="project-card__tag">HTML5</span>
-            <span class="project-card__tag">CSS3</span>
-            <span class="project-card__tag">JavaScript</span>
-            <span class="project-card__tag">Supabase</span>
-            <span class="project-card__tag">Vercel</span>
-          </div>
-          <div class="project-card__actions">
-            <a href="#" class="btn btn-outline btn-sm">⌥ GitHub</a>
-            <a href="#" class="btn btn-primary btn-sm">↗ You're Here!</a>
-          </div>
-        </div>
-      </article>
+      </div>
+    </section>
 
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   CERTIFICATIONS SECTION
 ═══════════════════════════════════════════════════════ -->
-<section class="section" id="certifications" aria-labelledby="certs-heading">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-tag">Certifications</div>
-      <h2 class="section-title" id="certs-heading">Credentials & <span class="text-gradient">Certifications</span></h2>
-      <p class="section-subtitle">Continuous learning through recognized professional certifications.</p>
-    </div>
+    <!-- <section class="section" id="certifications" aria-labelledby="certs-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Certifications</div>
+          <h2 class="section-title" id="certs-heading">Credentials & <span class="text-gradient">Certifications</span>
+          </h2>
+          <p class="section-subtitle">Continuous learning through recognized professional certifications.</p>
+        </div>
 
-    <div class="certs__grid">
+        <div class="certs__grid">
 
-      <div class="cert-card reveal">
-        <div class="cert-card__badge" style="background:linear-gradient(135deg,rgba(14,165,233,0.08),rgba(99,102,241,0.08))">☕</div>
-        <div class="cert-card__body">
-          <div class="cert-card__issuer">Oracle</div>
-          <h3 class="cert-card__title">Oracle Certified Associate — Java SE 8</h3>
-          <div class="cert-card__meta">
-            <span class="cert-card__date">2023</span>
-            <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Oracle Java certification">Verify ↗</a>
+          <div class="cert-card reveal">
+            <div class="cert-card__badge"
+              style="background:linear-gradient(135deg,rgba(14,165,233,0.08),rgba(99,102,241,0.08))">☕</div>
+            <div class="cert-card__body">
+              <div class="cert-card__issuer">Oracle</div>
+              <h3 class="cert-card__title">Oracle Certified Associate — Java SE 8</h3>
+              <div class="cert-card__meta">
+                <span class="cert-card__date">2023</span>
+                <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Oracle Java certification">Verify ↗</a>
+              </div>
+            </div>
           </div>
+
+          <div class="cert-card reveal reveal--delay-1">
+            <div class="cert-card__badge"
+              style="background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(14,165,233,0.08))">🍃</div>
+            <div class="cert-card__body">
+              <div class="cert-card__issuer">VMware / Spring</div>
+              <h3 class="cert-card__title">Spring Professional Developer</h3>
+              <div class="cert-card__meta">
+                <span class="cert-card__date">2024</span>
+                <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Spring certification">Verify ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card reveal reveal--delay-2">
+            <div class="cert-card__badge"
+              style="background:linear-gradient(135deg,rgba(239,68,68,0.08),rgba(251,146,60,0.08))">🅰</div>
+            <div class="cert-card__body">
+              <div class="cert-card__issuer">Google / Coursera</div>
+              <h3 class="cert-card__title">Angular Development Fundamentals</h3>
+              <div class="cert-card__meta">
+                <span class="cert-card__date">2023</span>
+                <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Angular certification">Verify ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card reveal reveal--delay-3">
+            <div class="cert-card__badge"
+              style="background:linear-gradient(135deg,rgba(167,139,250,0.08),rgba(14,165,233,0.08))">🐳</div>
+            <div class="cert-card__body">
+              <div class="cert-card__issuer">Docker Inc.</div>
+              <h3 class="cert-card__title">Docker Certified Associate</h3>
+              <div class="cert-card__meta">
+                <span class="cert-card__date">2024</span>
+                <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Docker certification">Verify ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card reveal">
+            <div class="cert-card__badge"
+              style="background:linear-gradient(135deg,rgba(251,146,60,0.08),rgba(239,68,68,0.08))">🗄️</div>
+            <div class="cert-card__body">
+              <div class="cert-card__issuer">Udemy</div>
+              <h3 class="cert-card__title">Master Hibernate & JPA with Spring Boot</h3>
+              <div class="cert-card__meta">
+                <span class="cert-card__date">2023</span>
+                <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Hibernate certification">Verify ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="cert-card reveal reveal--delay-1">
+            <div class="cert-card__badge"
+              style="background:linear-gradient(135deg,rgba(14,165,233,0.08),rgba(16,185,129,0.08))">🔒</div>
+            <div class="cert-card__body">
+              <div class="cert-card__issuer">Coursera</div>
+              <h3 class="cert-card__title">REST API Design & Security Best Practices</h3>
+              <div class="cert-card__meta">
+                <span class="cert-card__date">2024</span>
+                <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify REST API certification">Verify ↗</a>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
+    </section> -->
 
-      <div class="cert-card reveal reveal--delay-1">
-        <div class="cert-card__badge" style="background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(14,165,233,0.08))">🍃</div>
-        <div class="cert-card__body">
-          <div class="cert-card__issuer">VMware / Spring</div>
-          <h3 class="cert-card__title">Spring Professional Developer</h3>
-          <div class="cert-card__meta">
-            <span class="cert-card__date">2024</span>
-            <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Spring certification">Verify ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-card reveal reveal--delay-2">
-        <div class="cert-card__badge" style="background:linear-gradient(135deg,rgba(239,68,68,0.08),rgba(251,146,60,0.08))">🅰</div>
-        <div class="cert-card__body">
-          <div class="cert-card__issuer">Google / Coursera</div>
-          <h3 class="cert-card__title">Angular Development Fundamentals</h3>
-          <div class="cert-card__meta">
-            <span class="cert-card__date">2023</span>
-            <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Angular certification">Verify ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-card reveal reveal--delay-3">
-        <div class="cert-card__badge" style="background:linear-gradient(135deg,rgba(167,139,250,0.08),rgba(14,165,233,0.08))">🐳</div>
-        <div class="cert-card__body">
-          <div class="cert-card__issuer">Docker Inc.</div>
-          <h3 class="cert-card__title">Docker Certified Associate</h3>
-          <div class="cert-card__meta">
-            <span class="cert-card__date">2024</span>
-            <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Docker certification">Verify ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-card reveal">
-        <div class="cert-card__badge" style="background:linear-gradient(135deg,rgba(251,146,60,0.08),rgba(239,68,68,0.08))">🗄️</div>
-        <div class="cert-card__body">
-          <div class="cert-card__issuer">Udemy</div>
-          <h3 class="cert-card__title">Master Hibernate & JPA with Spring Boot</h3>
-          <div class="cert-card__meta">
-            <span class="cert-card__date">2023</span>
-            <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify Hibernate certification">Verify ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="cert-card reveal reveal--delay-1">
-        <div class="cert-card__badge" style="background:linear-gradient(135deg,rgba(14,165,233,0.08),rgba(16,185,129,0.08))">🔒</div>
-        <div class="cert-card__body">
-          <div class="cert-card__issuer">Coursera</div>
-          <h3 class="cert-card__title">REST API Design & Security Best Practices</h3>
-          <div class="cert-card__meta">
-            <span class="cert-card__date">2024</span>
-            <a href="#" class="btn btn-ghost btn-sm" aria-label="Verify REST API certification">Verify ↗</a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   RESUME SECTION
 ═══════════════════════════════════════════════════════ -->
-<section class="section section--alt" id="resume" aria-labelledby="resume-heading">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-tag">Resume</div>
-      <h2 class="section-title" id="resume-heading">My <span class="text-gradient">Resume</span></h2>
-      <p class="section-subtitle">A snapshot of my professional experience, skills, and education.</p>
-    </div>
-
-    <div class="resume__inner">
-      <div class="resume__info reveal reveal--left">
-        <p style="font-size:1.125rem;color:var(--clr-text-2);line-height:1.8;margin-bottom:2rem">
-          My resume summarizes 2+ years of enterprise Java development, a track record of delivering
-          high-quality systems, and a commitment to engineering excellence. Download for the full picture.
-        </p>
-
-        <div class="resume__highlights">
-          <div class="resume__highlight">
-            <span class="resume__highlight-icon" aria-hidden="true">💼</span>
-            <div>
-              <div class="resume__highlight-title">2+ Years Professional Experience</div>
-              <div class="resume__highlight-desc">Enterprise Java development across multiple industry domains</div>
-            </div>
-          </div>
-          <div class="resume__highlight">
-            <span class="resume__highlight-icon" aria-hidden="true">🚀</span>
-            <div>
-              <div class="resume__highlight-title">6+ Production Projects</div>
-              <div class="resume__highlight-desc">Built and deployed scalable enterprise applications</div>
-            </div>
-          </div>
-          <div class="resume__highlight">
-            <span class="resume__highlight-icon" aria-hidden="true">⚡</span>
-            <div>
-              <div class="resume__highlight-title">Performance Optimizer</div>
-              <div class="resume__highlight-desc">Consistently reduced API response times by 35–60%</div>
-            </div>
-          </div>
-          <div class="resume__highlight">
-            <span class="resume__highlight-icon" aria-hidden="true">🏅</span>
-            <div>
-              <div class="resume__highlight-title">6 Professional Certifications</div>
-              <div class="resume__highlight-desc">Certified in Java, Spring, Angular, Docker & more</div>
-            </div>
-          </div>
+    <section class="section section--alt" id="resume" aria-labelledby="resume-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Resume</div>
+          <h2 class="section-title" id="resume-heading">My <span class="text-gradient">Resume</span></h2>
+          <p class="section-subtitle">A snapshot of my professional experience, skills, and education.</p>
         </div>
 
-        <div class="resume__actions">
-          <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-lg" id="downloadResumeBtn" download aria-label="Download resume PDF">
-            <span aria-hidden="true">⬇</span> Download PDF
-          </a>
-          <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-outline btn-lg" target="_blank" rel="noopener noreferrer" aria-label="Preview resume in browser">
-            <span aria-hidden="true">👁</span> Preview
-          </a>
+        <div class="resume__inner">
+          <div class="resume__info reveal reveal--left">
+            <p style="font-size:1.125rem;color:var(--clr-text-2);line-height:1.8;margin-bottom:2rem">
+              My resume summarizes 2.3 years of enterprise full-stack development experience, a proven track
+              record of end-to-end module delivery in live production systems, and a commitment to engineering excellence.
+              Download for the full picture.
+            </p>
+
+            <div class="resume__highlights">
+              <div class="resume__highlight">
+                <span class="resume__highlight-icon" aria-hidden="true">💼</span>
+                <div>
+                  <div class="resume__highlight-title">2.3 Years Professional Experience</div>
+                  <div class="resume__highlight-desc">Full-stack development at Lissomsoft Technologies, Chennai</div>
+                </div>
+              </div>
+              <div class="resume__highlight">
+                <span class="resume__highlight-icon" aria-hidden="true">🏢</span>
+                <div>
+                  <div class="resume__highlight-title">8 Enterprise Modules Delivered</div>
+                  <div class="resume__highlight-desc">4 independently owned end-to-end for Tata Capital Limited in production</div>
+                </div>
+              </div>
+              <div class="resume__highlight">
+                <span class="resume__highlight-icon" aria-hidden="true">⚡</span>
+                <div>
+                  <div class="resume__highlight-title">Performance & Security</div>
+                  <div class="resume__highlight-desc">Spring Boot caching, query optimization, and VAPT remediation</div>
+                </div>
+              </div>
+              <div class="resume__highlight">
+                <span class="resume__highlight-icon" aria-hidden="true">🎓</span>
+                <div>
+                  <div class="resume__highlight-title">B.Sc. Computer Science</div>
+                  <div class="resume__highlight-desc">University of Madras · 2018 – 2021 · Chennai</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="resume__actions">
+              <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-lg" id="downloadResumeBtn" download
+                aria-label="Download resume PDF">
+                <span aria-hidden="true">⬇</span> Download PDF
+              </a>
+              <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-outline btn-lg" target="_blank"
+                rel="noopener noreferrer" aria-label="Preview resume in browser">
+                <span aria-hidden="true">👁</span> Preview
+              </a>
+            </div>
+          </div>
+
+          <!-- Resume Preview -->
+          <div class="resume__preview reveal reveal--right" role="img" aria-label="Resume preview placeholder">
+            <div class="resume__preview-placeholder">
+              <div class="resume__preview-placeholder__icon" aria-hidden="true">📄</div>
+              <p class="resume__preview-placeholder__text"
+                style="color:var(--clr-text-2);font-size:1rem;font-weight:600">Jeshwar D — Resume</p>
+              <p class="resume__preview-placeholder__text" style="font-size:0.8rem">Replace with your actual PDF</p>
+              <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-sm" style="margin-top:1rem"
+                download>⬇ Download</a>
+            </div>
+            <!-- Uncomment when you have a real PDF: -->
+            <!-- <iframe src="assets/resume/jeshwar-resume.pdf" title="Jeshwar D Resume PDF" style="width:100%;height:100%;border:none"></iframe> -->
+          </div>
         </div>
       </div>
+    </section>
 
-      <!-- Resume Preview -->
-      <div class="resume__preview reveal reveal--right" role="img" aria-label="Resume preview placeholder">
-        <div class="resume__preview-placeholder">
-          <div class="resume__preview-placeholder__icon" aria-hidden="true">📄</div>
-          <p class="resume__preview-placeholder__text" style="color:var(--clr-text-2);font-size:1rem;font-weight:600">Jeshwar D — Resume</p>
-          <p class="resume__preview-placeholder__text" style="font-size:0.8rem">Replace with your actual PDF</p>
-          <a href="assets/resume/jeshwar-resume.pdf" class="btn btn-primary btn-sm" style="margin-top:1rem" download>⬇ Download</a>
-        </div>
-        <!-- Uncomment when you have a real PDF: -->
-        <!-- <iframe src="assets/resume/jeshwar-resume.pdf" title="Jeshwar D Resume PDF" style="width:100%;height:100%;border:none"></iframe> -->
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
+    <!-- ═══════════════════════════════════════════════════════
   CONTACT SECTION
 ═══════════════════════════════════════════════════════ -->
-<section class="section" id="contact" aria-labelledby="contact-heading">
-  <div class="bg-glow bg-glow--blue" style="width:500px;height:500px;bottom:-200px;right:-100px;opacity:0.3" aria-hidden="true"></div>
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-tag">Contact</div>
-      <h2 class="section-title" id="contact-heading">Let's <span class="text-gradient">Work Together</span></h2>
-      <p class="section-subtitle">Have a project in mind or want to discuss opportunities? I'd love to hear from you.</p>
-    </div>
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="bg-glow bg-glow--blue" style="width:500px;height:500px;bottom:-200px;right:-100px;opacity:0.3"
+        aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-tag">Contact</div>
+          <h2 class="section-title" id="contact-heading">Let's <span class="text-gradient">Work Together</span></h2>
+          <p class="section-subtitle">Have a project in mind or want to discuss opportunities? I'd love to hear from
+            you.</p>
+        </div>
 
-    <div class="contact__grid">
-      <!-- Contact Info -->
-      <div class="contact__info reveal reveal--left">
-        <h3 class="contact__info-title">Get in <span class="text-gradient">Touch</span></h3>
-        <p class="contact__info-desc">
-          I'm currently open to exciting full-time opportunities in Java Full Stack development,
-          especially roles that involve enterprise architecture, microservices, or cloud-native development.
-          Feel free to reach out!
-        </p>
+        <div class="contact__grid">
+          <!-- Contact Info -->
+          <div class="contact__info reveal reveal--left">
+            <h3 class="contact__info-title">Get in <span class="text-gradient">Touch</span></h3>
+            <p class="contact__info-desc">
+              I'm currently open to exciting full-time opportunities in Java Full Stack development,
+              especially roles that involve enterprise architecture, microservices, or cloud-native development.
+              Feel free to reach out!
+            </p>
 
-        <div class="contact__methods">
-          <a href="mailto:jeshwar@example.com" class="contact__method" aria-label="Send email to Jeshwar">
-            <div class="contact__method-icon" aria-hidden="true">✉</div>
-            <div>
-              <div class="contact__method-label">Email</div>
-              <div class="contact__method-value">jeshwar@example.com</div>
+            <div class="contact__methods">
+              <a href="mailto:d.jeshwar24@gmail.com" class="contact__method" aria-label="Send email to Jeshwar">
+                <div class="contact__method-icon" aria-hidden="true">✉</div>
+                <div>
+                  <div class="contact__method-label">Email</div>
+                  <div class="contact__method-value">d.jeshwar24@gmail.com</div>
+                </div>
+              </a>
+              <a href="https://linkedin.com/in/jeshward" class="contact__method" target="_blank"
+                rel="noopener noreferrer" aria-label="Connect on LinkedIn">
+                <div class="contact__method-icon" aria-hidden="true">💼</div>
+                <div>
+                  <div class="contact__method-label">LinkedIn</div>
+                  <div class="contact__method-value">linkedin.com/in/jeshward</div>
+                </div>
+              </a>
+              <!-- <a href="https://github.com/jeshward" class="contact__method" target="_blank" rel="noopener noreferrer"
+                aria-label="Visit GitHub profile">
+                <div class="contact__method-icon" aria-hidden="true">⌥</div>
+                <div>
+                  <div class="contact__method-label">GitHub</div>
+                  <div class="contact__method-value">github.com/jeshward</div>
+                </div>
+              </a> -->
+              <div class="contact__method" style="cursor:default">
+                <div class="contact__method-icon" aria-hidden="true">📍</div>
+                <div>
+                  <div class="contact__method-label">Location</div>
+                  <div class="contact__method-value">Chennai, Tamil Nadu 🇮🇳</div>
+                </div>
+              </div>
             </div>
-          </a>
-          <a href="https://linkedin.com/in/jeshward" class="contact__method" target="_blank" rel="noopener noreferrer" aria-label="Connect on LinkedIn">
-            <div class="contact__method-icon" aria-hidden="true">💼</div>
-            <div>
-              <div class="contact__method-label">LinkedIn</div>
-              <div class="contact__method-value">linkedin.com/in/jeshward</div>
-            </div>
-          </a>
-          <a href="https://github.com/jeshward" class="contact__method" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub profile">
-            <div class="contact__method-icon" aria-hidden="true">⌥</div>
-            <div>
-              <div class="contact__method-label">GitHub</div>
-              <div class="contact__method-value">github.com/jeshward</div>
-            </div>
-          </a>
-          <div class="contact__method" style="cursor:default">
-            <div class="contact__method-icon" aria-hidden="true">📍</div>
-            <div>
-              <div class="contact__method-label">Location</div>
-              <div class="contact__method-value">India 🇮🇳</div>
-            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="reveal reveal--right">
+            <form class="contact__form" id="contactForm" aria-label="Contact form" novalidate>
+              <div id="formContent">
+                <h3 style="font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;color:var(--clr-heading)">Send a
+                  Message</h3>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="contactName" class="form-label">Your Name <span style="color:var(--clr-error)"
+                        aria-hidden="true">*</span></label>
+                    <input type="text" id="contactName" name="name" class="form-input" placeholder="John Doe" required
+                      autocomplete="name" aria-required="true" />
+                    <div class="form-error" id="nameError" role="alert">Please enter your name</div>
+                  </div>
+                  <div class="form-group">
+                    <label for="contactEmail" class="form-label">Email Address <span style="color:var(--clr-error)"
+                        aria-hidden="true">*</span></label>
+                    <input type="email" id="contactEmail" name="email" class="form-input" placeholder="john@company.com"
+                      required autocomplete="email" aria-required="true" />
+                    <div class="form-error" id="emailError" role="alert">Please enter a valid email</div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactSubject" class="form-label">Subject <span style="color:var(--clr-error)"
+                      aria-hidden="true">*</span></label>
+                  <input type="text" id="contactSubject" name="subject" class="form-input"
+                    placeholder="Job Opportunity / Project Inquiry / General Question" required aria-required="true" />
+                  <div class="form-error" id="subjectError" role="alert">Please enter a subject</div>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactMessage" class="form-label">Message <span style="color:var(--clr-error)"
+                      aria-hidden="true">*</span></label>
+                  <textarea id="contactMessage" name="message" class="form-textarea"
+                    placeholder="Tell me about the opportunity, project, or just say hi..." required rows="5"
+                    aria-required="true"></textarea>
+                  <div class="form-error" id="messageError" role="alert">Please enter your message</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit btn-lg" id="submitBtn"
+                  aria-label="Send message">
+                  <span id="submitBtnText">✉ Send Message</span>
+                </button>
+              </div>
+
+              <!-- Success State -->
+              <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+                <div class="form-success__icon" aria-hidden="true">✅</div>
+                <div class="form-success__title">Message Sent!</div>
+                <div class="form-success__desc">Thank you for reaching out. I'll get back to you within 24 hours.</div>
+              </div>
+            </form>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- Contact Form -->
-      <div class="reveal reveal--right">
-        <form class="contact__form" id="contactForm" aria-label="Contact form" novalidate>
-          <div id="formContent">
-            <h3 style="font-size:1.25rem;font-weight:700;margin-bottom:1.5rem;color:var(--clr-heading)">Send a Message</h3>
+  </main><!-- /#main-content -->
 
-            <div class="form-row">
-              <div class="form-group">
-                <label for="contactName" class="form-label">Your Name <span style="color:var(--clr-error)" aria-hidden="true">*</span></label>
-                <input type="text" id="contactName" name="name" class="form-input" placeholder="John Doe" required autocomplete="name" aria-required="true" />
-                <div class="form-error" id="nameError" role="alert">Please enter your name</div>
-              </div>
-              <div class="form-group">
-                <label for="contactEmail" class="form-label">Email Address <span style="color:var(--clr-error)" aria-hidden="true">*</span></label>
-                <input type="email" id="contactEmail" name="email" class="form-input" placeholder="john@company.com" required autocomplete="email" aria-required="true" />
-                <div class="form-error" id="emailError" role="alert">Please enter a valid email</div>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="contactSubject" class="form-label">Subject <span style="color:var(--clr-error)" aria-hidden="true">*</span></label>
-              <input type="text" id="contactSubject" name="subject" class="form-input" placeholder="Job Opportunity / Project Inquiry / General Question" required aria-required="true" />
-              <div class="form-error" id="subjectError" role="alert">Please enter a subject</div>
-            </div>
-
-            <div class="form-group">
-              <label for="contactMessage" class="form-label">Message <span style="color:var(--clr-error)" aria-hidden="true">*</span></label>
-              <textarea id="contactMessage" name="message" class="form-textarea" placeholder="Tell me about the opportunity, project, or just say hi..." required rows="5" aria-required="true"></textarea>
-              <div class="form-error" id="messageError" role="alert">Please enter your message</div>
-            </div>
-
-            <button type="submit" class="btn btn-primary form-submit btn-lg" id="submitBtn" aria-label="Send message">
-              <span id="submitBtnText">✉ Send Message</span>
-            </button>
-          </div>
-
-          <!-- Success State -->
-          <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
-            <div class="form-success__icon" aria-hidden="true">✅</div>
-            <div class="form-success__title">Message Sent!</div>
-            <div class="form-success__desc">Thank you for reaching out. I'll get back to you within 24 hours.</div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main><!-- /#main-content -->
-
-<!-- ═══════════════════════════════════════════════════════
+  <!-- ═══════════════════════════════════════════════════════
   FOOTER
 ═══════════════════════════════════════════════════════ -->
-<footer class="footer" role="contentinfo" aria-label="Site footer">
-  <div class="container">
-    <div class="footer__inner">
-      <div class="footer__brand">
-        <div class="footer__brand-logo">
-          <span style="color:var(--clr-accent)">&lt;</span>JD<span style="color:var(--clr-accent)">/&gt;</span>
+  <footer class="footer" role="contentinfo" aria-label="Site footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__brand-logo">
+            <span style="color:var(--clr-accent)">&lt;</span>JD<span style="color:var(--clr-accent)">/&gt;</span>
+          </div>
+          <p class="footer__brand-desc">
+            Java Full Stack Developer passionate about building enterprise-grade software that scales.
+            Open to opportunities in India and beyond.
+          </p>
         </div>
-        <p class="footer__brand-desc">
-          Java Full Stack Developer passionate about building enterprise-grade software that scales.
-          Open to opportunities in India and beyond.
-        </p>
-      </div>
 
-      <div>
-        <div class="footer__nav-title">Navigate</div>
-        <nav class="footer__nav-links" aria-label="Footer navigation">
-          <a href="#about"          class="footer__nav-link">About</a>
-          <a href="#skills"         class="footer__nav-link">Skills</a>
-          <a href="#experience"     class="footer__nav-link">Experience</a>
-          <a href="#projects"       class="footer__nav-link">Projects</a>
-        </nav>
-      </div>
+        <div>
+          <div class="footer__nav-title">Navigate</div>
+          <nav class="footer__nav-links" aria-label="Footer navigation">
+            <a href="#about" class="footer__nav-link">About</a>
+            <a href="#skills" class="footer__nav-link">Skills</a>
+            <a href="#experience" class="footer__nav-link">Experience</a>
+            <a href="#projects" class="footer__nav-link">Projects</a>
+          </nav>
+        </div>
 
-      <div>
-        <div class="footer__nav-title">More</div>
-        <div class="footer__nav-links">
-          <a href="#certifications" class="footer__nav-link">Certifications</a>
-          <a href="#resume"         class="footer__nav-link">Resume</a>
-          <a href="#contact"        class="footer__nav-link">Contact</a>
-          <a href="admin/index.html" class="footer__nav-link admin-link" aria-label="Admin dashboard">Admin</a>
+        <div>
+          <div class="footer__nav-title">More</div>
+          <div class="footer__nav-links">
+            <!-- <a href="#certifications" class="footer__nav-link">Certifications</a> -->
+            <a href="#resume" class="footer__nav-link">Resume</a>
+            <a href="#contact" class="footer__nav-link">Contact</a>
+            <a href="admin/index.html" class="footer__nav-link admin-link" aria-label="Admin dashboard">Admin</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer__nav-title">Connect</div>
+          <div class="footer__nav-links">
+            <!-- <a href="https://github.com/jeshward" class="footer__nav-link" target="_blank"
+              rel="noopener noreferrer">GitHub ↗</a> -->
+            <a href="https://linkedin.com/in/jeshward" class="footer__nav-link" target="_blank"
+              rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="mailto:d.jeshwar24@gmail.com" class="footer__nav-link">Email ↗</a>
+          </div>
         </div>
       </div>
 
-      <div>
-        <div class="footer__nav-title">Connect</div>
-        <div class="footer__nav-links">
-          <a href="https://github.com/jeshward"      class="footer__nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          <a href="https://linkedin.com/in/jeshward"  class="footer__nav-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="mailto:jeshwar@example.com"        class="footer__nav-link">Email ↗</a>
+      <div class="footer__bottom">
+        <p class="footer__copy">© <span id="footerYear"></span> Jeshwar D. Built with precision. Deployed on Vercel.</p>
+        <div class="footer__socials" aria-label="Social media links">
+          <!-- <a href="https://github.com/jeshward" class="footer__social" target="_blank" rel="noopener noreferrer"
+            aria-label="GitHub profile">⌥</a> -->
+          <a href="https://linkedin.com/in/jeshward" class="footer__social" target="_blank" rel="noopener noreferrer"
+            aria-label="LinkedIn profile">💼</a>
+          <a href="mailto:d.jeshwar24@gmail.com" class="footer__social" aria-label="Send email">✉</a>
         </div>
       </div>
     </div>
+  </footer>
 
-    <div class="footer__bottom">
-      <p class="footer__copy">© <span id="footerYear"></span> Jeshwar D. Built with precision. Deployed on Vercel.</p>
-      <div class="footer__socials" aria-label="Social media links">
-        <a href="https://github.com/jeshward"      class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">⌥</a>
-        <a href="https://linkedin.com/in/jeshward"  class="footer__social" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">💼</a>
-        <a href="mailto:jeshwar@example.com"        class="footer__social" aria-label="Send email">✉</a>
-      </div>
-    </div>
-  </div>
-</footer>
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Scroll back to top">↑</button>
 
-<!-- Back to Top -->
-<button class="back-to-top" id="backToTop" aria-label="Scroll back to top">↑</button>
-
-<!-- ── Scripts ── -->
-<script src="js/env.js"></script>
-<script src="js/analytics.js" defer></script>
-<script src="js/main.js" defer></script>
+  <!-- ── Scripts ── -->
+  <script src="js/env.js"></script>
+  <script src="js/analytics.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
+
 </html>

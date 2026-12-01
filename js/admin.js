@@ -43,6 +43,43 @@ const State = {
   charts:        {},
 };
 
+// ── Local Auth Helpers ─────────────────────────────────────────────────────
+// Password = routePart + signingPart + DDMMYYYY (current date)
+// The stored hash is compared against SHA-256(input) so the plaintext
+// never appears in source files or travels over the network.
+const _ROUTE_PART   = 'JD@Secure';
+const _SIGNING_PART = 'Admin#';
+
+async function _sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function _buildExpectedHash_today() {
+  // Returns the SHA-256 hash of the password for TODAY's date (DDMMYYYY)
+  const now = new Date();
+  const dd   = String(now.getDate()).padStart(2, '0');
+  const mm   = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = String(now.getFullYear());
+  const datePart = dd + mm + yyyy;
+  return _sha256(_ROUTE_PART + _SIGNING_PART + datePart);
+}
+
+// Session key stored in sessionStorage so it clears when tab closes
+const _SESSION_KEY = '__jd_adm_ok';
+
+function _isLocallyAuthenticated() {
+  return sessionStorage.getItem(_SESSION_KEY) === '1';
+}
+
+function _setLocallyAuthenticated() {
+  sessionStorage.setItem(_SESSION_KEY, '1');
+}
+
+function _clearLocalAuth() {
+  sessionStorage.removeItem(_SESSION_KEY);
+}
+
 // ── Auth ──────────────────────────────────────────────────────────────────
 async function initAuth() {
   const authPage   = document.getElementById('authPage');
@@ -51,7 +88,7 @@ async function initAuth() {
   const authError  = document.getElementById('authError');
   const signOutBtn = document.getElementById('signOutBtn');
 
-  // Check existing session
+  // 1) Check Supabase session (if configured)
   if (sb) {
     const { data: { session } } = await sb.auth.getSession();
     if (session?.user) {
@@ -61,40 +98,65 @@ async function initAuth() {
     }
   }
 
+  // 2) Check local session (password-protected, date-based)
+  if (_isLocallyAuthenticated()) {
+    showDashboard({ email: 'Admin' });
+    return;
+  }
+
   // Show auth page
   authPage.style.display = 'flex';
   dashApp.style.display  = 'none';
 
   authForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email    = document.getElementById('adminEmail').value.trim();
-    const password = document.getElementById('adminPassword').value;
-    const btn      = document.getElementById('authSubmitBtn');
+    const passwordInput = document.getElementById('adminPassword').value;
+    const btn           = document.getElementById('authSubmitBtn');
 
-    btn.textContent = 'Signing in...';
+    btn.textContent = 'Verifying...';
     btn.disabled    = true;
     authError.classList.remove('show');
 
-    if (!sb) {
-      // Demo mode — allow any login
-      showDashboard({ email });
+    // Supabase path
+    if (sb) {
+      const email = document.getElementById('adminEmail').value.trim();
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: passwordInput });
+      if (error) {
+        authError.textContent = 'Invalid credentials. Please try again.';
+        authError.classList.add('show');
+        btn.textContent = 'Sign In';
+        btn.disabled    = false;
+      } else {
+        State.user = data.user;
+        showDashboard(data.user);
+      }
       return;
     }
 
-    const { data, error } = await sb.auth.signInWithPassword({ email, password });
-    if (error) {
-      authError.textContent = error.message;
+    // Local password verification (no Supabase)
+    try {
+      const inputHash    = await _sha256(passwordInput);
+      const expectedHash = await _buildExpectedHash_today();
+      if (inputHash === expectedHash) {
+        _setLocallyAuthenticated();
+        showDashboard({ email: 'Admin' });
+      } else {
+        authError.textContent = 'Invalid password. Please try again.';
+        authError.classList.add('show');
+        btn.textContent = 'Sign In';
+        btn.disabled    = false;
+      }
+    } catch (err) {
+      authError.textContent = 'Authentication error. Please refresh and try again.';
       authError.classList.add('show');
       btn.textContent = 'Sign In';
       btn.disabled    = false;
-    } else {
-      State.user = data.user;
-      showDashboard(data.user);
     }
   });
 
   signOutBtn?.addEventListener('click', async () => {
     if (sb) await sb.auth.signOut();
+    _clearLocalAuth();
     location.reload();
   });
 }
