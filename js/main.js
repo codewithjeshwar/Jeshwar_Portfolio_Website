@@ -188,6 +188,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 //  ANIMATED NUMBER COUNTER
 // ════════════════════════════════════════════════════════════════════════════
 function animateCounter(el, target, suffix = '', duration = 1500) {
+  if (!el) return;
   const start = performance.now();
   const startVal = 0;
 
@@ -261,22 +262,68 @@ function animateCounter(el, target, suffix = '', duration = 1500) {
     };
 
     try {
-      // Try Supabase first
-      let saved = false;
-      if (window.supabaseClient) {
-        const { error } = await window.supabaseClient.from('messages').insert([{
-          name:       payload.name,
-          email:      payload.email,
-          subject:    payload.subject,
-          message:    payload.message,
-          visitor_id: payload.visitor_id,
-          ip_country: window._visitorCountry || null,
-          user_agent: navigator.userAgent,
-        }]);
-        if (!error) saved = true;
+      if (!window.supabaseClient) {
+        throw new Error('Supabase client is not initialized. Check js/env.js and the Supabase SDK script.');
       }
 
-      // Show success state
+      const { error } = await window.supabaseClient.from('messages').insert([{
+        name:       payload.name,
+        email:      payload.email,
+        subject:    payload.subject,
+        message:    payload.message,
+        visitor_id: payload.visitor_id,
+        session_id: window._sessionId || null,
+        ip_country: window._visitorCountry || null,
+        user_agent: navigator.userAgent,
+      }]);
+
+      if (error) {
+        throw error;
+      }
+
+      // Trigger confirmation/notification email via Edge Function and inspect response
+      let emailWarning = '';
+      try {
+        const { data: fnData, error: fnError } = await window.supabaseClient.functions.invoke('send-contact-email', {
+          body: {
+            name:       payload.name,
+            email:      payload.email,
+            subject:    payload.subject,
+            message:    payload.message,
+            visitor_id: payload.visitor_id,
+          },
+        });
+
+        if (fnError) {
+          let detail = fnError.message || 'Email function error';
+          if (fnError.context && typeof fnError.context.json === 'function') {
+            try {
+              const errJson = await fnError.context.json();
+              if (errJson?.error) detail = errJson.error;
+            } catch (_) {}
+          }
+          console.error('[Contact] Email Edge Function failed (message was saved in DB):', detail);
+          emailWarning = `Your message was saved, but email notification failed (${detail}).`;
+        } else if (fnData && fnData.admin_email_sent === false) {
+          console.warn('[Contact] Edge Function ran, but Resend did not deliver admin email:', fnData);
+          emailWarning = 'Your message was saved, though email delivery could not be confirmed.';
+        }
+      } catch (fnErr) {
+        console.error('[Contact] Email Edge Function error (message was saved in DB):', fnErr);
+        emailWarning = 'Your message was saved, but email notification could not be sent.';
+      }
+
+      // Reset button and show success state
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span id="submitBtnText">✉ Send Message</span>';
+      const oldErr = $('#contactSubmitError');
+      if (oldErr) oldErr.style.display = 'none';
+
+      const successDesc = $('.form-success__desc', formSuccess);
+      if (successDesc) {
+        successDesc.textContent = emailWarning || "Thank you for reaching out. I'll get back to you within 24 hours.";
+      }
+
       formContent.style.display = 'none';
       formSuccess.style.display = 'block';
 
@@ -284,10 +331,20 @@ function animateCounter(el, target, suffix = '', duration = 1500) {
       window.Portfolio?.trackEvent?.('contact_form_submit', { email: payload.email });
 
     } catch (err) {
-      // Graceful fallback — show success anyway (offline-first UX)
-      console.warn('[Contact] Supabase unavailable, form shown as success:', err);
-      formContent.style.display = 'none';
-      formSuccess.style.display = 'block';
+      console.error('[Contact] Failed to save message to Supabase:', err);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<span id="submitBtnText">✉ Send Message</span>';
+      let formErr = $('#contactSubmitError');
+      if (!formErr) {
+        formErr = document.createElement('div');
+        formErr.id = 'contactSubmitError';
+        formErr.className = 'form-error';
+        formErr.setAttribute('role', 'alert');
+        formErr.style.marginTop = '0.75rem';
+        submitBtn.insertAdjacentElement('afterend', formErr);
+      }
+      formErr.textContent = 'Could not send message (' + (err.message || 'Database error') + '). Please try again or email d.jeshwar24@gmail.com directly.';
+      formErr.style.display = 'block';
     }
   });
 })();
@@ -322,7 +379,7 @@ async function loadVisitorStats() {
   // If Supabase client is available, load real data
   if (window.supabaseClient) {
     try {
-      const [{ data: vData }, { data: mData }, { data: dData }] = await Promise.all([
+      const [{ data: vData }, { count: mCount }, { count: dCount }] = await Promise.all([
         window.supabaseClient.rpc('get_analytics_summary'),
         window.supabaseClient.from('messages').select('id', { count: 'exact', head: true }),
         window.supabaseClient.from('downloads').select('id', { count: 'exact', head: true }),
@@ -332,8 +389,8 @@ async function loadVisitorStats() {
         animateCounter(els.visitors,  vData.total_visitors || 0);
         animateCounter(els.countries, vData.unique_countries || 0);
       }
-      if (dData !== null) animateCounter(els.downloads, dData || 0);
-      if (mData !== null) animateCounter(els.messages, mData || 0);
+      if (typeof dCount === 'number') animateCounter(els.downloads, dCount);
+      if (typeof mCount === 'number') animateCounter(els.messages, mCount);
     } catch (_) {
       setFallbackCounters(els);
     }

@@ -5,15 +5,24 @@
 // Deploy: supabase functions deploy send-contact-email
 // ============================================================
 
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// @ts-ignore — Resolved by Supabase Edge Runtime (Deno)
+import 'jsr:@supabase/functions-js/edge-runtime.d.ts';
+// @ts-ignore — Resolved by Supabase Edge Runtime (Deno)
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+interface DenoRuntime {
+  env: { get(key: string): string | undefined };
+  serve(handler: (req: Request) => Response | Promise<Response>): void;
+}
+
+const deno = (globalThis as unknown as { Deno: DenoRuntime }).Deno;
 
 const corsHeaders = {
   'Access-Control-Allow-Origin':  '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-serve(async (req) => {
+deno.serve(async (req: Request) => {
   // Handle CORS preflight
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
@@ -29,9 +38,9 @@ serve(async (req) => {
       });
     }
 
-    const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
-    const ADMIN_EMAIL    = Deno.env.get('ADMIN_EMAIL') || 'jeshwar@example.com';
-    const FROM_EMAIL     = Deno.env.get('FROM_EMAIL')  || 'noreply@jeshward.dev';
+    const RESEND_API_KEY = deno.env.get('RESEND_API_KEY');
+    const ADMIN_EMAIL    = deno.env.get('ADMIN_EMAIL') || 'd.jeshwar24@gmail.com';
+    const FROM_EMAIL     = deno.env.get('FROM_EMAIL')  || 'onboarding@resend.dev';
 
     if (!RESEND_API_KEY) {
       console.error('RESEND_API_KEY not set');
@@ -164,19 +173,31 @@ serve(async (req) => {
       }),
     ]);
 
+    const adminOk = adminRes.status === 'fulfilled' && adminRes.value.ok;
+    const visitorOk = visitorRes.status === 'fulfilled' && visitorRes.value.ok;
+
+    if (!adminOk) {
+      const detail = adminRes.status === 'fulfilled' ? await adminRes.value.text() : adminRes.reason;
+      console.error('[send-contact-email] Admin email failed:', detail);
+    }
+    if (!visitorOk) {
+      const detail = visitorRes.status === 'fulfilled' ? await visitorRes.value.text() : visitorRes.reason;
+      console.warn('[send-contact-email] Visitor email failed:', detail);
+    }
+
     // Update message record to mark emails as sent
-    const sbUrl = Deno.env.get('SUPABASE_URL');
-    const sbKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    const sbUrl = deno.env.get('SUPABASE_URL');
+    const sbKey = deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
     if (sbUrl && sbKey && payload.message_id) {
       const sb = createClient(sbUrl, sbKey);
       await sb.from('messages').update({
-        email_sent: adminRes.status === 'fulfilled' && adminRes.value.ok,
-        reply_sent: visitorRes.status === 'fulfilled' && visitorRes.value.ok,
+        email_sent: adminOk,
+        reply_sent: visitorOk,
       }).eq('id', payload.message_id);
     }
 
     return new Response(
-      JSON.stringify({ success: true, admin_email_sent: adminRes.status === 'fulfilled', visitor_email_sent: visitorRes.status === 'fulfilled' }),
+      JSON.stringify({ success: true, admin_email_sent: adminOk, visitor_email_sent: visitorOk }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
 
@@ -188,7 +209,7 @@ serve(async (req) => {
   }
 });
 
-function escHtml(str) {
+function escHtml(str: string): string {
   return String(str)
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

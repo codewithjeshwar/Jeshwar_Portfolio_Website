@@ -130,18 +130,25 @@ const Analytics = {
   },
 
   // Write session to Supabase
+  // Note: anon role only has INSERT (not SELECT) RLS on sessions, so we generate
+  // the UUID client-side and insert without .select() to avoid 401/42501 RLS errors.
   async saveSession(data) {
     if (!window.supabaseClient) return null;
     try {
-      const { data: rows, error } = await window.supabaseClient
+      const sessionId = crypto.randomUUID
+        ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+            const r = Math.random() * 16 | 0;
+            return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+          });
+      const { error } = await window.supabaseClient
         .from('sessions')
-        .insert([data])
-        .select('id')
-        .single();
-      if (!error && rows) {
-        window._sessionId = rows.id;
-        return rows.id;
+        .insert([{ id: sessionId, ...data }]);
+      if (!error) {
+        window._sessionId = sessionId;
+        return sessionId;
       }
+      console.warn('[Analytics] Session insert failed:', error.message);
     } catch (e) {
       // Silently fail — analytics must not affect UX
     }
